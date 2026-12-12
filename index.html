@@ -12,8 +12,8 @@
   <meta name="theme-color" content="#071120" />
   <meta name="format-detection" content="telephone=no" />
 
-  <!-- Apple Touch Icon und Manifest -->
-  <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23071120'/%3E%3Cpath d='M80 180h352M80 332h352M180 80v352M332 80v352' stroke='rgba(212, 255, 0, 0.12)' stroke-width='8'/%3E%3Ccircle cx='256' cy='256' r='140' fill='%23D4FF00'/%3E%3Cpath d='M220 256c36 0 36-90 0-90M292 256c-36 0-36 90 0 90' stroke='%23071120' stroke-width='14' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <!-- Apple Touch Icon & Web-App-Manifest (verweist auf dein hochgeladenes Ball-Bild) -->
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="padel%20Ball.jpeg" />
   <link id="pwa-manifest" rel="manifest" href="" />
 
   <style>
@@ -90,7 +90,7 @@
       overscroll-behavior-y: none;
     }
 
-    /* Header & Hero-Bereich */
+    /* Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -116,15 +116,14 @@
       gap: 12px;
     }
 
-    .brand-icon-wrapper {
+    .brand-icon-img {
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #D4FF00 0%, #B8DE00 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(212, 255, 0, 0.25);
+      object-fit: cover;
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 4px 12px rgba(212, 255, 0, 0.2);
+      flex-shrink: 0;
     }
 
     .brand-title-group {
@@ -136,14 +135,12 @@
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.5px;
-      background: linear-gradient(90deg, var(--text-primary) 0%, var(--text-secondary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--text-primary);
     }
 
     .brand-sub {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       color: #D4FF00;
       letter-spacing: 0.5px;
       text-transform: uppercase;
@@ -153,12 +150,12 @@
       color: #0C1E36;
     }
 
-    /* Hero Banner */
+    /* Hero Banner mit deinem Hallen-Foto */
     .hero-banner {
-      height: 140px;
+      height: 155px;
       position: relative;
       background-color: #071120;
-      background-image: linear-gradient(180deg, rgba(7, 17, 32, 0.3) 0%, #071120 100%), url('REFD3B1006.jpg');
+      background-image: linear-gradient(180deg, rgba(7, 17, 32, 0.18) 0%, rgba(7, 17, 32, 0.88) 100%), url('padel%20halle.jpeg');
       background-size: cover;
       background-position: center;
       border-radius: var(--border-radius-lg);
@@ -169,13 +166,14 @@
       justify-content: flex-end;
       padding: 16px;
       border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
 
     .hero-banner-title {
       font-size: 22px;
       font-weight: 900;
       color: #FFFFFF;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
       margin: 0;
     }
 
@@ -183,12 +181,12 @@
       font-size: 13px;
       color: #D4FF00;
       font-weight: 700;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
 
     /* Main Container */
     .main-content {
-      padding: 16px 16px calc(var(--nav-height) + var(--safe-bottom) + 32px) 16px;
+      padding: 16px 16px calc(var(--nav-height) + var(--safe-bottom) + 34px) 16px;
       max-width: 600px;
       margin: 0 auto;
     }
@@ -207,7 +205,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & UI-Elemente */
+    /* Cards */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -489,7 +487,6 @@
       letter-spacing: 0.6px;
     }
 
-    /* Padel Court Design im Match */
     .match-court-container {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -502,7 +499,6 @@
       position: relative;
     }
 
-    /* Stilisierte Netzlinie in der Mitte */
     .court-net-line {
       position: absolute;
       top: 0;
@@ -723,7 +719,7 @@
       font-weight: 700;
     }
 
-    /* Bottom Navigation mit iPhone Safe Areas */
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -902,14 +898,10 @@
 </head>
 <body>
 
-  <!-- App-Header -->
+  <!-- App-Header mit deinem Ball-Icon -->
   <header class="app-header">
     <div class="brand">
-      <div class="brand-icon-wrapper">
-        <svg viewBox="0 0 24 24" class="nav-icon" style="fill:#071120; width:22px; height:22px;">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
-        </svg>
-      </div>
+      <img src="padel%20Ball.jpeg" alt="Padel Ball" class="brand-icon-img" />
       <div class="brand-title-group">
         <span class="brand-title">Padel Planer</span>
         <span class="brand-sub" id="header-subtitle">Turnier-Manager</span>
@@ -1012,40 +1004,11 @@
       'use strict';
 
       /* =========================================================
-         1. PWA GENERATOR (iOS App-Symbol & Manifest)
+         1. PWA MANIFEST & SERVICE WORKER
       ========================================================= */
       function setupPwaAssets() {
         try {
-          const canvas = document.createElement('canvas');
-          canvas.width = 512;
-          canvas.height = 512;
-          const ctx = canvas.getContext('2d');
-
-          // Dunkelblau
-          ctx.fillStyle = '#071120';
-          ctx.fillRect(0, 0, 512, 512);
-
-          // Padelball
-          ctx.fillStyle = '#D4FF00';
-          ctx.beginPath();
-          ctx.arc(256, 256, 150, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Nähte
-          ctx.strokeStyle = '#071120';
-          ctx.lineWidth = 18;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.arc(115, 256, 120, -0.75, 0.75);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(397, 256, 120, Math.PI - 0.75, Math.PI + 0.75);
-          ctx.stroke();
-
-          const iconDataUrl = canvas.toDataURL('image/png');
-          const appleIcon = document.getElementById('apple-touch-icon');
-          if (appleIcon) appleIcon.href = iconDataUrl;
-
+          const iconUrl = new URL('padel%20Ball.jpeg', window.location.href).href;
           const manifestObj = {
             name: 'Padel Planer',
             short_name: 'Padel Planer',
@@ -1055,7 +1018,7 @@
             background_color: '#071120',
             theme_color: '#071120',
             icons: [
-              { src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+              { src: iconUrl, sizes: '512x512', type: 'image/jpeg', purpose: 'any maskable' }
             ]
           };
           const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
@@ -1882,7 +1845,7 @@
 
             <div class="form-group">
               <label class="label" for="draft-name">Turniername</label>
-              <input type="text" id="draft-name" class="input" placeholder="z. B. Winter-Cup Hallen" value="${escapeHtml(d.name)}" />
+              <input type="text" id="draft-name" class="input" placeholder="z. B. Winter-Cup Halle" value="${escapeHtml(d.name)}" />
             </div>
 
             <div class="form-group">
@@ -2913,7 +2876,7 @@
         renderAll();
       }
 
-      document.querySelectorAll('.nav-nav-btn, .nav-btn').forEach(btn => {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.onclick = () => switchTab(btn.getAttribute('data-tab'));
       });
 
