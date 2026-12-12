@@ -1,0 +1,2894 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Padel Planer</title>
+
+  <!-- iOS Web App / Zum Home-Bildschirm -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Padel Planer" />
+  <meta name="theme-color" content="#0A192F" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Inline SVG App-Symbol (wird per JS zusätzlich in hochauflösendes PNG für Apple Touch Icon & Manifest gewandelt) -->
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230A192F'/%3E%3Ccircle cx='256' cy='256' r='160' fill='%23D4FF00'/%3E%3Cpath d='M138 148c55 48 55 168 0 216M374 148c-55 48-55 168 0 216' stroke='%230A192F' stroke-width='22' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+
+  <style>
+    :root {
+      --bg-primary: #0A192F;
+      --bg-secondary: #112240;
+      --bg-tertiary: #1D3557;
+      --bg-card: #13284A;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #D4FF00;
+      --accent-hover: #C2EB00;
+      --accent-text: #0A192F;
+      --border: rgba(255, 255, 255, 0.12);
+      --danger: #EF4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --success: #22C55E;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+      --nav-height: 68px;
+    }
+
+    body.light-mode {
+      --bg-primary: #F1F5F9;
+      --bg-secondary: #FFFFFF;
+      --bg-tertiary: #E2E8F0;
+      --bg-card: #FFFFFF;
+      --text-primary: #0A192F;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #0A192F;
+      --accent-hover: #172A45;
+      --accent-text: #D4FF00;
+      --border: rgba(10, 25, 47, 0.14);
+      --danger: #DC2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --success: #16A34A;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --shadow: 0 4px 16px rgba(10, 25, 47, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      font-family: inherit;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+      overscroll-behavior-y: none;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: calc(var(--safe-top) + 10px) 16px 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #D4FF00;
+      color: #0A192F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Main Container */
+    .main-content {
+      padding: 16px 16px calc(var(--nav-height) + var(--safe-bottom) + 24px) 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+      animation: fadeIn 0.16s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .muted {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Buttons (min 44px touch targets) */
+    button, .btn {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-icon {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: 12px;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+
+    /* Inputs & Segmented Controls */
+    .input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: #D4FF00;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .seg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .seg-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .seg-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .chip-btn {
+      min-height: 46px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .chip-btn.selected {
+      background: #D4FF00;
+      color: #0A192F;
+      border-color: #D4FF00;
+    }
+
+    /* Player Chips Selection */
+    .player-select-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .player-toggle {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .player-toggle.selected {
+      background: rgba(212, 255, 0, 0.16);
+      border-color: #D4FF00;
+      color: var(--text-primary);
+    }
+
+    body.light-mode .player-toggle.selected {
+      background: #0A192F;
+      color: #D4FF00;
+    }
+
+    .check-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .player-toggle.selected .check-dot {
+      background: #D4FF00;
+      border-color: #D4FF00;
+      color: #0A192F;
+      font-weight: 900;
+    }
+
+    /* Team Builder for Team-Americano */
+    .team-pair-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    /* Active Tournament Round Navigation */
+    .round-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--bg-card);
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .round-indicator {
+      text-align: center;
+      flex: 1;
+    }
+
+    .round-indicator strong {
+      display: block;
+      font-size: 17px;
+    }
+
+    .round-indicator span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Match Card */
+    .match-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .match-card.completed {
+      border-left: 5px solid #D4FF00;
+    }
+
+    .court-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .court-badge {
+      background: #D4FF00;
+      color: #0A192F;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .team-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .team-player {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .score-trigger {
+      min-width: 74px;
+      min-height: 68px;
+      border-radius: 14px;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .score-trigger.has-score {
+      border-color: #D4FF00;
+      background: rgba(212, 255, 0, 0.14);
+    }
+
+    body.light-mode .score-trigger.has-score {
+      background: #0A192F;
+      color: #D4FF00;
+    }
+
+    .score-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    body.light-mode .score-trigger.has-score .score-hint {
+      color: #D4FF00;
+    }
+
+    /* Resting Box */
+    .resting-box {
+      background: var(--bg-tertiary);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rest-pill {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Timer Bar */
+    .timer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .timer-display.alarm {
+      color: var(--danger);
+      animation: pulse 0.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Standings Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 13px;
+      background: var(--bg-tertiary);
+    }
+
+    .rank-1 { background: #D4FF00; color: #0A192F; }
+    .rank-2 { background: #CBD5E1; color: #0A192F; }
+    .rank-3 { background: #D97706; color: #FFFFFF; }
+
+    /* Podium */
+    .podium {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      align-items: end;
+      gap: 8px;
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .podium-step {
+      border-radius: 14px 14px 8px 8px;
+      padding: 12px 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+    }
+
+    .podium-1 {
+      min-height: 145px;
+      border-color: #D4FF00;
+      background: linear-gradient(180deg, rgba(212,255,0,0.22) 0%, var(--bg-primary) 100%);
+    }
+
+    .podium-2 {
+      min-height: 118px;
+    }
+
+    .podium-3 {
+      min-height: 100px;
+    }
+
+    .podium-medal {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .podium-name {
+      font-weight: 800;
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .podium-pts {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(var(--safe-bottom) + 4px) 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .nav-btn {
+      min-height: 52px;
+      padding: 4px 2px;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-secondary);
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-btn.active {
+      color: #0A192F;
+      background: #D4FF00;
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-secondary);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border-top: 1px solid var(--border);
+      padding: 18px 16px calc(var(--safe-bottom) + 18px) 16px;
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    /* Large Keypad Grid for Score Entry */
+    .score-preview {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .score-big {
+      font-size: 36px;
+      font-weight: 900;
+      color: #D4FF00;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body.light-mode .score-big {
+      color: #0A192F;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .key-btn {
+      min-height: 54px;
+      border-radius: 12px;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-size: 19px;
+      font-weight: 800;
+      padding: 0;
+    }
+
+    .key-btn.active-val {
+      background: #D4FF00;
+      color: #0A192F;
+      border-color: #D4FF00;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 64px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: #D4FF00;
+      color: #0A192F;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .flex-gap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-info {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-badge">P</div>
+      <div>
+        <div class="brand-title">Padel Planer</div>
+        <span class="brand-sub" id="header-subtitle">Turnier-Manager</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" id="btn-theme" title="Design wechseln" aria-label="Heller/Dunkler Modus">☀️</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- TAB 1: TURNIER -->
+    <section id="tab-tournament" class="tab-view active">
+      <div id="tournament-container"></div>
+    </section>
+
+    <!-- TAB 2: RANGLISTE -->
+    <section id="tab-standings" class="tab-view">
+      <div id="standings-container"></div>
+    </section>
+
+    <!-- TAB 3: SPIELER -->
+    <section id="tab-players" class="tab-view">
+      <div class="card">
+        <h2 class="section-title">Spieler hinzufügen</h2>
+        <form id="form-add-player" class="flex-gap">
+          <input type="text" id="input-player-name" class="input" placeholder="Name eingeben (z. B. Max)" autocomplete="off" />
+          <button type="submit" class="btn-primary" style="width:auto; white-space:nowrap;">+ Hinzufügen</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>Gespeicherte Spieler (<span id="players-count">0</span>)</span>
+        </div>
+        <p class="muted" style="margin-top:0;">Tippe auf einen Namen zum Umbenennen oder Löschen.</p>
+        <div id="players-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VERLAUF & BACKUP -->
+    <section id="tab-history" class="tab-view">
+      <div class="card">
+        <h2 class="section-title">Frühere Turniere</h2>
+        <div id="history-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Datensicherung</h2>
+        <p class="muted" style="margin-top:0;">Alle Spieler und Turniere als JSON-Datei sichern oder auf einem Gerät wiederherstellen.</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button type="button" class="btn-secondary" id="btn-export-data">⬇️ Sichern</button>
+          <button type="button" class="btn-secondary" id="btn-import-trigger">⬆️ Laden</button>
+        </div>
+        <input type="file" id="input-import-file" accept=".json,application/json" style="display:none;" />
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Hauptnavigation">
+    <button class="nav-btn active" data-tab="tournament">
+      <span class="nav-icon">🎾</span>
+      <span>Turnier</span>
+    </button>
+    <button class="nav-btn" data-tab="standings">
+      <span class="nav-icon">🏆</span>
+      <span>Rangliste</span>
+    </button>
+    <button class="nav-btn" data-tab="players">
+      <span class="nav-icon">👥</span>
+      <span>Spieler</span>
+    </button>
+    <button class="nav-btn" data-tab="history">
+      <span class="nav-icon">📋</span>
+      <span>Verlauf</span>
+    </button>
+  </nav>
+
+  <!-- Modal Sheet -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal-sheet" id="modal-content"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. PWA ICON & MANIFEST GENERATOR (iOS Home-Bildschirm)
+      ========================================================= */
+      function setupPwaAssets() {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+
+          // Dunkelblauer Hintergrund
+          ctx.fillStyle = '#0A192F';
+          ctx.fillRect(0, 0, 512, 512);
+
+          // Neongelber Padel-Ball
+          ctx.fillStyle = '#D4FF00';
+          ctx.beginPath();
+          ctx.arc(256, 256, 165, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Ballnaht
+          ctx.strokeStyle = '#0A192F';
+          ctx.lineWidth = 22;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(110, 256, 130, -0.75, 0.75);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(402, 256, 130, Math.PI - 0.75, Math.PI + 0.75);
+          ctx.stroke();
+
+          const iconDataUrl = canvas.toDataURL('image/png');
+          const appleIcon = document.getElementById('apple-touch-icon');
+          if (appleIcon) appleIcon.href = iconDataUrl;
+
+          const manifestObj = {
+            name: 'Padel Planer',
+            short_name: 'Padel Planer',
+            start_url: './',
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#0A192F',
+            theme_color: '#0A192F',
+            icons: [
+              { src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestEl = document.getElementById('pwa-manifest');
+          if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+        } catch (e) {
+          // Fallback auf SVG-Icon im Head
+        }
+
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        }
+      }
+
+      /* =========================================================
+         2. STATE & STORAGE (Sofortiges Speichern in localStorage)
+      ========================================================= */
+      const STORAGE_KEY = 'padel_planer_state_v1';
+
+      const defaultState = {
+        theme: 'dark',
+        players: [], // { id, name }
+        activeTournament: null,
+        history: [], // Abgeschlossene Turniere
+        draft: {
+          name: '',
+          date: new Date().toISOString().slice(0, 10),
+          mode: 'americano', // 'americano' | 'mexicano' | 'team_americano'
+          courts: 2,
+          pointsPerMatch: 24,
+          customPoints: '',
+          rounds: 7,
+          roundsManuallySet: false,
+          selectedPlayerIds: [],
+          fixedTeams: [] // Array von [id1, id2] für Team-Americano
+        }
+      };
+
+      let state = loadState();
+      let viewingRoundIndex = 0;
+      let viewingHistoryId = null;
+
+      // Timer-Status
+      let timerState = {
+        durationSec: 12 * 60,
+        remainingSec: 12 * 60,
+        running: false,
+        intervalId: null,
+        alarming: false
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, JSON.parse(JSON.stringify(defaultState)), parsed, {
+            draft: Object.assign({}, defaultState.draft, parsed.draft || {})
+          });
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('Speicherplatz voll!');
+        }
+      }
+
+      function uid() {
+        return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      /* =========================================================
+         3. AUDIO SIGNALTON FÜR RUNDENTIMER
+      ========================================================= */
+      function playAlarmBeep() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          [0, 0.28, 0.56].forEach((offset, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = idx === 2 ? 1046.5 : 880;
+            gain.gain.setValueAtTime(0.35, ctx.currentTime + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + offset);
+            osc.stop(ctx.currentTime + offset + 0.23);
+          });
+        } catch (e) {}
+      }
+
+      function toggleTimer() {
+        if (timerState.running) {
+          clearInterval(timerState.intervalId);
+          timerState.running = false;
+          renderTournamentView();
+          return;
+        }
+        if (timerState.remainingSec <= 0) {
+          timerState.remainingSec = timerState.durationSec;
+        }
+        timerState.alarming = false;
+        timerState.running = true;
+        timerState.intervalId = setInterval(() => {
+          if (timerState.remainingSec > 0) {
+            timerState.remainingSec--;
+            const disp = document.getElementById('timer-display-text');
+            if (disp) disp.textContent = formatTime(timerState.remainingSec);
+          } else {
+            clearInterval(timerState.intervalId);
+            timerState.running = false;
+            timerState.alarming = true;
+            playAlarmBeep();
+            showToast('⏰ Rundenzeit abgelaufen!');
+            renderTournamentView();
+          }
+        }, 1000);
+        renderTournamentView();
+      }
+
+      function resetTimer() {
+        clearInterval(timerState.intervalId);
+        timerState.running = false;
+        timerState.alarming = false;
+        timerState.remainingSec = timerState.durationSec;
+        renderTournamentView();
+      }
+
+      function setTimerMinutes(mins) {
+        clearInterval(timerState.intervalId);
+        timerState.running = false;
+        timerState.alarming = false;
+        timerState.durationSec = mins * 60;
+        timerState.remainingSec = mins * 60;
+        closeModal();
+        renderTournamentView();
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      /* =========================================================
+         4. TURNIER-ALGORITHMEN (AMERICANO, MEXICANO, TEAM)
+      ========================================================= */
+
+      function suggestRounds(mode, playerCount, courts) {
+        if (playerCount < 4) return 5;
+        const effectiveCourts = Math.min(courts, Math.floor(playerCount / 4));
+        if (effectiveCourts < 1) return 5;
+        if (mode === 'team_americano') {
+          const teams = Math.floor(playerCount / 2);
+          return Math.max(3, teams - 1);
+        }
+        // Sinnvoller Vorschlag: jeder spielt ca. 5-7 Matches, angepasst an Pausenquote
+        const slotsPerRound = effectiveCourts * 4;
+        const factor = playerCount / slotsPerRound;
+        return Math.min(20, Math.max(4, Math.round((playerCount - 1) * factor * 0.75)));
+      }
+
+      // Hilfsfunktion: Wählt faire pausierende Spieler aus
+      // Verhindert doppelte Pausen hintereinander, wann immer mathematisch möglich
+      function selectRestingPlayers(activePlayers, neededRestingCount, statsMap) {
+        if (neededRestingCount <= 0) return [];
+        const sorted = activePlayers.slice().sort((a, b) => {
+          const sa = statsMap[a.id];
+          const sb = statsMap[b.id];
+          // 1. Wer letzte Runde pausiert hat, soll möglichst NICHT nochmal pausieren
+          if (sa.restedLastRound !== sb.restedLastRound) {
+            return sa.restedLastRound ? 1 : -1;
+          }
+          // 2. Wer bisher am wenigsten pausiert hat, pausiert zuerst
+          if (sa.rests !== sb.rests) {
+            return sa.rests - sb.rests;
+          }
+          // 3. Zufällige Tie-Break-Variation
+          return Math.random() - 0.5;
+        });
+        return sorted.slice(0, neededRestingCount);
+      }
+
+      // Berechnet Partner- und Gegner-Historie aus bisherigen Runden
+      function buildInteractionStats(tournament, upToRoundIdx) {
+        const stats = {};
+        tournament.participants.forEach(p => {
+          stats[p.id] = {
+            rests: 0,
+            restedLastRound: false,
+            partners: {},
+            opponents: {}
+          };
+        });
+
+        for (let r = 0; r < upToRoundIdx; r++) {
+          const round = tournament.rounds[r];
+          if (!round) continue;
+          const restingSet = new Set(round.resting || []);
+          tournament.participants.forEach(p => {
+            if (restingSet.has(p.id)) {
+              stats[p.id].rests += 1;
+              stats[p.id].restedLastRound = true;
+            } else {
+              stats[p.id].restedLastRound = false;
+            }
+          });
+
+          round.matches.forEach(m => {
+            const [a1, a2] = m.teamA;
+            const [b1, b2] = m.teamB;
+            if (a1 && a2) {
+              stats[a1].partners[a2] = (stats[a1].partners[a2] || 0) + 1;
+              stats[a2].partners[a1] = (stats[a2].partners[a1] || 0) + 1;
+            }
+            if (b1 && b2) {
+              stats[b1].partners[b2] = (stats[b1].partners[b2] || 0) + 1;
+              stats[b2].partners[b1] = (stats[b2].partners[b1] || 0) + 1;
+            }
+            [a1, a2].forEach(pa => {
+              [b1, b2].forEach(pb => {
+                if (pa && pb) {
+                  stats[pa].opponents[pb] = (stats[pa].opponents[pb] || 0) + 1;
+                  stats[pb].opponents[pa] = (stats[pb].opponents[pa] || 0) + 1;
+                }
+              });
+            });
+          });
+        }
+        return stats;
+      }
+
+      // Americano Paarungs-Optimierer für eine Runde
+      function generateAmericanoRound(tournament, roundIndex) {
+        const activePlayers = tournament.participants.filter(p => p.active !== false);
+        const usableCourts = Math.min(tournament.courts, Math.floor(activePlayers.length / 4));
+        const playingCount = usableCourts * 4;
+        const restingCount = activePlayers.length - playingCount;
+
+        const stats = buildInteractionStats(tournament, roundIndex);
+        const restingPlayers = selectRestingPlayers(activePlayers, restingCount, stats);
+        const restingIds = restingPlayers.map(p => p.id);
+        const restingSet = new Set(restingIds);
+        const playingPool = activePlayers.filter(p => !restingSet.has(p.id));
+
+        // Monte-Carlo-Optimierung über 280 zufällige Permutationen zur Minimierung von Wiederholungen
+        let bestMatches = null;
+        let bestCost = Infinity;
+
+        for (let attempt = 0; attempt < 280; attempt++) {
+          const shuffled = playingPool.slice();
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = shuffled[i];
+            shuffled[i] = shuffled[j];
+            shuffled[j] = tmp;
+          }
+
+          let cost = 0;
+          const candidateMatches = [];
+          for (let c = 0; c < usableCourts; c++) {
+            const p1 = shuffled[c * 4].id;
+            const p2 = shuffled[c * 4 + 1].id;
+            const p3 = shuffled[c * 4 + 2].id;
+            const p4 = shuffled[c * 4 + 3].id;
+
+            // Partner-Wiederholungen stark gewichten (Faktor 10), Gegner-Wiederholungen leicht (Faktor 1)
+            const partnerRepeats = (stats[p1].partners[p2] || 0) + (stats[p3].partners[p4] || 0);
+            const oppRepeats =
+              (stats[p1].opponents[p3] || 0) +
+              (stats[p1].opponents[p4] || 0) +
+              (stats[p2].opponents[p3] || 0) +
+              (stats[p2].opponents[p4] || 0);
+
+            cost += partnerRepeats * partnerRepeats * 12 + oppRepeats * 1.5;
+            candidateMatches.push({
+              id: uid(),
+              court: c + 1,
+              teamA: [p1, p2],
+              teamB: [p3, p4],
+              scoreA: null,
+              scoreB: null
+            });
+          }
+
+          if (cost < bestCost) {
+            bestCost = cost;
+            bestMatches = candidateMatches;
+            if (bestCost === 0) break;
+          }
+        }
+
+        return {
+          roundNumber: roundIndex + 1,
+          matches: bestMatches || [],
+          resting: restingIds
+        };
+      }
+
+      // Mexicano Runde erzeugen (Runde 1 gelost, danach 1+4 vs 2+3, 5+8 vs 6+7 ...)
+      function generateMexicanoRound(tournament, roundIndex) {
+        const activePlayers = tournament.participants.filter(p => p.active !== false);
+        const usableCourts = Math.min(tournament.courts, Math.floor(activePlayers.length / 4));
+        const playingCount = usableCourts * 4;
+        const restingCount = activePlayers.length - playingCount;
+
+        const stats = buildInteractionStats(tournament, roundIndex);
+        const restingPlayers = selectRestingPlayers(activePlayers, restingCount, stats);
+        const restingIds = restingPlayers.map(p => p.id);
+        const restingSet = new Set(restingIds);
+        let playingPool = activePlayers.filter(p => !restingSet.has(p.id));
+
+        if (roundIndex === 0) {
+          // Runde 1: Auslosung
+          for (let i = playingPool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [playingPool[i], playingPool[j]] = [playingPool[j], playingPool[i]];
+          }
+        } else {
+          // Nach aktueller Rangliste sortieren
+          const standings = calculateStandings(tournament);
+          const rankOrder = {};
+          standings.forEach((row, idx) => { rankOrder[row.id] = idx; });
+          playingPool.sort((a, b) => (rankOrder[a.id] ?? 999) - (rankOrder[b.id] ?? 999));
+        }
+
+        const matches = [];
+        for (let c = 0; c < usableCourts; c++) {
+          const base = c * 4;
+          const p1 = playingPool[base].id;     // Platz 1 (bzw. 5, 9...)
+          const p2 = playingPool[base + 1].id; // Platz 2 (bzw. 6, 10...)
+          const p3 = playingPool[base + 2].id; // Platz 3 (bzw. 7, 11...)
+          const p4 = playingPool[base + 3].id; // Platz 4 (bzw. 8, 12...)
+
+          matches.push({
+            id: uid(),
+            court: c + 1,
+            teamA: [p1, p4], // 1 + 4
+            teamB: [p2, p3], // 2 + 3
+            scoreA: null,
+            scoreB: null
+          });
+        }
+
+        return {
+          roundNumber: roundIndex + 1,
+          matches,
+          resting: restingIds
+        };
+      }
+
+      // Team-Americano Runde erzeugen (feste 2er-Teams)
+      function generateTeamAmericanoRound(tournament, roundIndex) {
+        const activeTeams = (tournament.teams || []).filter(t => t.active !== false);
+        const usableCourts = Math.min(tournament.courts, Math.floor(activeTeams.length / 2));
+        const playingTeamsCount = usableCourts * 2;
+        const restingTeamsCount = activeTeams.length - playingTeamsCount;
+
+        // Team-Pausen und bisherige Team-Gegner ermitteln
+        const teamStats = {};
+        activeTeams.forEach(t => {
+          teamStats[t.id] = { rests: 0, restedLastRound: false, opponents: {} };
+        });
+
+        for (let r = 0; r < roundIndex; r++) {
+          const round = tournament.rounds[r];
+          if (!round) continue;
+          const restingPlayersSet = new Set(round.resting || []);
+          activeTeams.forEach(t => {
+            const isResting = restingPlayersSet.has(t.players[0]) || restingPlayersSet.has(t.players[1]);
+            if (isResting) {
+              teamStats[t.id].rests++;
+              teamStats[t.id].restedLastRound = true;
+            } else {
+              teamStats[t.id].restedLastRound = false;
+            }
+          });
+          round.matches.forEach(m => {
+            if (m.teamAId && m.teamBId && teamStats[m.teamAId] && teamStats[m.teamBId]) {
+              teamStats[m.teamAId].opponents[m.teamBId] = (teamStats[m.teamAId].opponents[m.teamBId] || 0) + 1;
+              teamStats[m.teamBId].opponents[m.teamAId] = (teamStats[m.teamBId].opponents[m.teamAId] || 0) + 1;
+            }
+          });
+        }
+
+        const sortedTeams = activeTeams.slice().sort((a, b) => {
+          const sa = teamStats[a.id];
+          const sb = teamStats[b.id];
+          if (sa.restedLastRound !== sb.restedLastRound) return sa.restedLastRound ? 1 : -1;
+          if (sa.rests !== sb.rests) return sa.rests - sb.rests;
+          return Math.random() - 0.5;
+        });
+
+        const restingTeams = sortedTeams.slice(0, restingTeamsCount);
+        const playingTeams = sortedTeams.slice(restingTeamsCount);
+        const restingPlayerIds = [];
+        restingTeams.forEach(t => restingPlayerIds.push(t.players[0], t.players[1]));
+
+        // Beste Paarung zwischen den spielenden Teams suchen
+        let bestMatches = null;
+        let bestCost = Infinity;
+
+        for (let attempt = 0; attempt < 200; attempt++) {
+          const shuffled = playingTeams.slice();
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+          let cost = 0;
+          const matches = [];
+          for (let c = 0; c < usableCourts; c++) {
+            const tA = shuffled[c * 2];
+            const tB = shuffled[c * 2 + 1];
+            const rep = teamStats[tA.id].opponents[tB.id] || 0;
+            cost += rep * rep * 10;
+            matches.push({
+              id: uid(),
+              court: c + 1,
+              teamAId: tA.id,
+              teamBId: tB.id,
+              teamA: tA.players.slice(),
+              teamB: tB.players.slice(),
+              scoreA: null,
+              scoreB: null
+            });
+          }
+          if (cost < bestCost) {
+            bestCost = cost;
+            bestMatches = matches;
+            if (cost === 0) break;
+          }
+        }
+
+        return {
+          roundNumber: roundIndex + 1,
+          matches: bestMatches || [],
+          resting: restingPlayerIds
+        };
+      }
+
+      function generateRound(tournament, roundIndex) {
+        if (tournament.mode === 'mexicano') {
+          return generateMexicanoRound(tournament, roundIndex);
+        }
+        if (tournament.mode === 'team_americano') {
+          return generateTeamAmericanoRound(tournament, roundIndex);
+        }
+        return generateAmericanoRound(tournament, roundIndex);
+      }
+
+      /* =========================================================
+         5. RANGLISTEN-BERECHNUNG & SORTIERUNG
+      ========================================================= */
+      function calculateStandings(tournament) {
+        if (!tournament) return [];
+
+        if (tournament.mode === 'team_americano') {
+          const map = {};
+          (tournament.teams || []).forEach(t => {
+            map[t.id] = {
+              id: t.id,
+              name: getTeamDisplayName(tournament, t),
+              games: 0,
+              pointsFor: 0,
+              pointsAgainst: 0,
+              wins: 0,
+              draws: 0,
+              losses: 0,
+              active: t.active !== false
+            };
+          });
+
+          tournament.rounds.forEach(r => {
+            r.matches.forEach(m => {
+              if (m.scoreA === null || m.scoreB === null) return;
+              const sA = map[m.teamAId];
+              const sB = map[m.teamBId];
+              if (sA) {
+                sA.games++;
+                sA.pointsFor += m.scoreA;
+                sA.pointsAgainst += m.scoreB;
+                if (m.scoreA > m.scoreB) sA.wins++;
+                else if (m.scoreA === m.scoreB) sA.draws++;
+                else sA.losses++;
+              }
+              if (sB) {
+                sB.games++;
+                sB.pointsFor += m.scoreB;
+                sB.pointsAgainst += m.scoreA;
+                if (m.scoreB > m.scoreA) sB.wins++;
+                else if (m.scoreB === m.scoreA) sB.draws++;
+                else sB.losses++;
+              }
+            });
+          });
+
+          return sortStandingRows(Object.values(map));
+        }
+
+        // Einzelspieler-Wertung (Americano & Mexicano)
+        const map = {};
+        tournament.participants.forEach(p => {
+          map[p.id] = {
+            id: p.id,
+            name: p.name,
+            games: 0,
+            pointsFor: 0,
+            pointsAgainst: 0,
+            wins: 0,
+            draws: 0,
+            losses: 0,
+            active: p.active !== false
+          };
+        });
+
+        tournament.rounds.forEach(r => {
+          r.matches.forEach(m => {
+            if (m.scoreA === null || m.scoreB === null) return;
+            m.teamA.forEach(pid => {
+              const row = map[pid];
+              if (!row) return;
+              row.games++;
+              row.pointsFor += m.scoreA;
+              row.pointsAgainst += m.scoreB;
+              if (m.scoreA > m.scoreB) row.wins++;
+              else if (m.scoreA === m.scoreB) row.draws++;
+              else row.losses++;
+            });
+            m.teamB.forEach(pid => {
+              const row = map[pid];
+              if (!row) return;
+              row.games++;
+              row.pointsFor += m.scoreB;
+              row.pointsAgainst += m.scoreA;
+              if (m.scoreB > m.scoreA) row.wins++;
+              else if (m.scoreB === m.scoreA) row.draws++;
+              else row.losses++;
+            });
+          });
+        });
+
+        return sortStandingRows(Object.values(map));
+      }
+
+      function sortStandingRows(rows) {
+        rows.forEach(r => {
+          r.diff = r.pointsFor - r.pointsAgainst;
+          r.avg = r.games > 0 ? r.pointsFor / r.games : 0;
+        });
+
+        const playedCounts = rows.filter(r => r.games > 0).map(r => r.games);
+        const unequalGames = playedCounts.length > 1 && new Set(playedCounts).size > 1;
+
+        rows.sort((a, b) => {
+          // Bei ungleicher Spielanzahl zuerst nach Schnitt pro Spiel sortieren (wie gefordert)
+          if (unequalGames && Math.abs(b.avg - a.avg) > 0.0001) {
+            return b.avg - a.avg;
+          }
+          // 1. Gesamtpunkte
+          if (b.pointsFor !== a.pointsFor) return b.pointsFor - a.pointsFor;
+          // 2. Siege
+          if (b.wins !== a.wins) return b.wins - a.wins;
+          // 3. Punktdifferenz
+          if (b.diff !== a.diff) return b.diff - a.diff;
+          return a.name.localeCompare(b.name, 'de');
+        });
+
+        rows._unequalGames = unequalGames;
+        return rows;
+      }
+
+      function getPlayerName(tournament, pid) {
+        const p = tournament.participants.find(x => x.id === pid);
+        return p ? p.name : 'Unbekannt';
+      }
+
+      function getTeamDisplayName(tournament, team) {
+        return getPlayerName(tournament, team.players[0]) + ' & ' + getPlayerName(tournament, team.players[1]);
+      }
+
+      /* =========================================================
+         6. RENDERING: TAB 1 - TURNIER (SETUP ODER AKTIV)
+      ========================================================= */
+      function renderTournamentView() {
+        const container = document.getElementById('tournament-container');
+        const sub = document.getElementById('header-subtitle');
+
+        if (!state.activeTournament) {
+          sub.textContent = 'Neues Turnier planen';
+          renderSetupForm(container);
+          return;
+        }
+
+        const t = state.activeTournament;
+        const modeLabel = t.mode === 'mexicano' ? 'Mexicano' : (t.mode === 'team_americano' ? 'Team-Americano' : 'Americano');
+        sub.textContent = `${t.name} • ${modeLabel}`;
+
+        if (viewingRoundIndex >= t.rounds.length) {
+          viewingRoundIndex = t.rounds.length - 1;
+        }
+        if (viewingRoundIndex < 0) viewingRoundIndex = 0;
+
+        const round = t.rounds[viewingRoundIndex];
+        const allMatchesInRoundScored = round && round.matches.every(m => m.scoreA !== null && m.scoreB !== null);
+        const totalRoundsScored = t.rounds.filter(r => r.matches.every(m => m.scoreA !== null && m.scoreB !== null)).length;
+
+        let html = `
+          <!-- Rundentimer -->
+          <div class="timer-card">
+            <div>
+              <div style="font-size:11px; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">Rundentimer</div>
+              <div id="timer-display-text" class="timer-display ${timerState.alarming ? 'alarm' : ''}">${formatTime(timerState.remainingSec)}</div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn-secondary btn-sm" id="btn-timer-config">⏱️</button>
+              <button type="button" class="btn-secondary btn-sm" id="btn-timer-reset">↺</button>
+              <button type="button" class="btn-primary btn-sm" id="btn-timer-toggle" style="width:auto; min-width:86px;">
+                ${timerState.running ? '⏸ Pause' : '▶ Start'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Runden-Navigation -->
+          <div class="round-bar">
+            <button type="button" class="btn-icon" id="btn-prev-round" ${viewingRoundIndex === 0 ? 'disabled style="opacity:0.4;"' : ''}>◀</button>
+            <div class="round-indicator">
+              <strong>Runde ${round.roundNumber} von ${t.plannedRounds}</strong>
+              <span>${t.pointsPerMatch} Punkte/Spiel • ${totalRoundsScored}/${t.rounds.length} Runden fertig</span>
+            </div>
+            <button type="button" class="btn-icon" id="btn-next-round" ${viewingRoundIndex >= t.rounds.length - 1 ? 'disabled style="opacity:0.4;"' : ''}>▶</button>
+          </div>
+        `;
+
+        // Spiele der aktuellen Runde
+        round.matches.forEach(m => {
+          const hasScore = m.scoreA !== null && m.scoreB !== null;
+          const pA1 = getPlayerName(t, m.teamA[0]);
+          const pA2 = getPlayerName(t, m.teamA[1]);
+          const pB1 = getPlayerName(t, m.teamB[0]);
+          const pB2 = getPlayerName(t, m.teamB[1]);
+
+          html += `
+            <div class="match-card ${hasScore ? 'completed' : ''}">
+              <div class="court-header">
+                <span class="court-badge">Platz ${m.court}</span>
+                <span class="muted" style="font-size:12px;">${hasScore ? '✓ Gespeichert' : 'Tippen zum Eintragen'}</span>
+              </div>
+              <div class="match-grid">
+                <div class="team-box">
+                  <div class="team-player">${escapeHtml(pA1)}</div>
+                  <div class="team-player">${escapeHtml(pA2)}</div>
+                </div>
+                <button type="button" class="score-trigger ${hasScore ? 'has-score' : ''}" data-match-id="${m.id}">
+                  <span>${hasScore ? `${m.scoreA} : ${m.scoreB}` : '– : –'}</span>
+                  <span class="score-hint">${hasScore ? 'Ändern' : 'Punkte'}</span>
+                </button>
+                <div class="team-box" style="text-align:right;">
+                  <div class="team-player">${escapeHtml(pB1)}</div>
+                  <div class="team-player">${escapeHtml(pB2)}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        // Pausierende Spieler
+        if (round.resting && round.resting.length > 0) {
+          html += `
+            <div class="resting-box">
+              <strong style="font-size:13px;">⏸ Pause:</strong>
+              ${round.resting.map(pid => `<span class="rest-pill">${escapeHtml(getPlayerName(t, pid))}</span>`).join('')}
+            </div>
+          `;
+        }
+
+        // Nächste Runde (speziell für Mexicano oder wenn Rundenanzahl erweitert wird)
+        const isLastGeneratedRound = viewingRoundIndex === t.rounds.length - 1;
+        if (t.mode === 'mexicano' && isLastGeneratedRound && t.rounds.length < t.plannedRounds) {
+          html += `
+            <div class="card" style="text-align:center;">
+              <p class="muted" style="margin-top:0;">Mexicano berechnet die nächste Runde automatisch nach der aktuellen Rangliste (1+4 vs. 2+3).</p>
+              <button type="button" class="btn-primary" id="btn-generate-next-mexicano" ${!allMatchesInRoundScored ? 'disabled style="opacity:0.45;"' : ''}>
+                ${allMatchesInRoundScored ? `Runde ${t.rounds.length + 1} aus Rangliste erstellen ➔` : 'Erst alle Ergebnisse dieser Runde eintragen'}
+              </button>
+            </div>
+          `;
+        } else if (isLastGeneratedRound && allMatchesInRoundScored && t.rounds.length >= t.plannedRounds) {
+          html += `
+            <div class="card" style="text-align:center; border-color:#D4FF00;">
+              <strong style="display:block; font-size:17px; margin-bottom:6px;">🎉 Alle ${t.plannedRounds} Runden abgeschlossen!</strong>
+              <p class="muted" style="margin-top:0;">Du kannst das Turnier jetzt abschließen oder eine weitere Zusatzrunde anhängen.</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <button type="button" class="btn-secondary" id="btn-add-extra-round">+ Zusatzrunde</button>
+                <button type="button" class="btn-primary" id="btn-finish-tournament">🏆 Abschließen</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // Turnier-Verwaltung (Spieler nachmelden/abmelden, Zusatzrunde, Abschließen/Abbrechen)
+        html += `
+          <div class="card">
+            <h3 class="section-title" style="font-size:16px;">Turnier-Optionen</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+              <button type="button" class="btn-secondary btn-sm" id="btn-manage-roster">👥 Spieler +/-</button>
+              <button type="button" class="btn-secondary btn-sm" id="btn-add-extra-round-2">+ Extra-Runde</button>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" class="btn-danger btn-sm" id="btn-cancel-tournament">✕ Abbrechen</button>
+              <button type="button" class="btn-primary btn-sm" id="btn-finish-tournament-2">🏆 Beenden</button>
+            </div>
+          </div>
+        `;
+
+        container.innerHTML = html;
+
+        // Event Listeners binden
+        document.getElementById('btn-timer-toggle').onclick = toggleTimer;
+        document.getElementById('btn-timer-reset').onclick = resetTimer;
+        document.getElementById('btn-timer-config').onclick = openTimerModal;
+
+        document.getElementById('btn-prev-round').onclick = () => {
+          if (viewingRoundIndex > 0) {
+            viewingRoundIndex--;
+            renderTournamentView();
+          }
+        };
+        document.getElementById('btn-next-round').onclick = () => {
+          if (viewingRoundIndex < t.rounds.length - 1) {
+            viewingRoundIndex++;
+            renderTournamentView();
+          }
+        };
+
+        container.querySelectorAll('.score-trigger').forEach(btn => {
+          btn.onclick = () => openScoreModal(btn.getAttribute('data-match-id'));
+        });
+
+        const btnNextMex = document.getElementById('btn-generate-next-mexicano');
+        if (btnNextMex) {
+          btnNextMex.onclick = () => {
+            if (!allMatchesInRoundScored) return;
+            const nextRound = generateRound(t, t.rounds.length);
+            t.rounds.push(nextRound);
+            viewingRoundIndex = t.rounds.length - 1;
+            saveState();
+            renderTournamentView();
+            showToast(`Runde ${nextRound.roundNumber} erstellt!`);
+          };
+        }
+
+        const addExtraFn = () => {
+          // Bei Mexicano nur wenn letzte Runde fertig ist
+          const lastR = t.rounds[t.rounds.length - 1];
+          const lastDone = lastR.matches.every(m => m.scoreA !== null && m.scoreB !== null);
+          if (t.mode === 'mexicano' && !lastDone) {
+            showToast('Bei Mexicano erst aktuelle Runde beenden');
+            return;
+          }
+          t.plannedRounds += 1;
+          const nextRound = generateRound(t, t.rounds.length);
+          t.rounds.push(nextRound);
+          viewingRoundIndex = t.rounds.length - 1;
+          saveState();
+          renderTournamentView();
+          showToast(`Runde ${nextRound.roundNumber} hinzugefügt`);
+        };
+
+        const btnExtra1 = document.getElementById('btn-add-extra-round');
+        const btnExtra2 = document.getElementById('btn-add-extra-round-2');
+        if (btnExtra1) btnExtra1.onclick = addExtraFn;
+        if (btnExtra2) btnExtra2.onclick = addExtraFn;
+
+        const finishFn = () => openFinishConfirmModal();
+        const btnFin1 = document.getElementById('btn-finish-tournament');
+        const btnFin2 = document.getElementById('btn-finish-tournament-2');
+        if (btnFin1) btnFin1.onclick = finishFn;
+        if (btnFin2) btnFin2.onclick = finishFn;
+
+        document.getElementById('btn-manage-roster').onclick = openManageRosterModal;
+        document.getElementById('btn-cancel-tournament').onclick = () => {
+          openConfirmModal(
+            'Turnier abbrechen?',
+            'Das laufende Turnier wird verworfen und nicht im Verlauf gespeichert.',
+            'Ja, verwerfen',
+            () => {
+              state.activeTournament = null;
+              saveState();
+              renderAll();
+              showToast('Turnier abgebrochen');
+            }
+          );
+        };
+      }
+
+      /* =========================================================
+         7. NEUES TURNIER SETUP FORMULAR
+      ========================================================= */
+      function renderSetupForm(container) {
+        const d = state.draft;
+        // Bereinige nicht mehr existierende Spieler-IDs
+        const validIds = new Set(state.players.map(p => p.id));
+        d.selectedPlayerIds = d.selectedPlayerIds.filter(id => validIds.has(id));
+
+        const count = d.selectedPlayerIds.length;
+        if (!d.roundsManuallySet) {
+          d.rounds = suggestRounds(d.mode, count, d.courts);
+        }
+
+        // Feste Teams für Team-Americano synchron halten
+        syncDraftTeams();
+
+        let html = `
+          <div class="card">
+            <h2 class="section-title">Neues Turnier starten</h2>
+
+            <div class="form-group">
+              <label class="label" for="draft-name">Turniername</label>
+              <input type="text" id="draft-name" class="input" placeholder="z. B. Freitagabend Padel" value="${escapeHtml(d.name)}" />
+            </div>
+
+            <div class="form-group">
+              <label class="label" for="draft-date">Datum</label>
+              <input type="date" id="draft-date" class="input" value="${escapeHtml(d.date)}" />
+            </div>
+
+            <div class="form-group">
+              <label class="label">Spielmodus</label>
+              <div class="seg-grid">
+                <button type="button" class="chip-btn ${d.mode === 'americano' ? 'selected' : ''}" data-mode="americano">Americano</button>
+                <button type="button" class="chip-btn ${d.mode === 'mexicano' ? 'selected' : ''}" data-mode="mexicano">Mexicano</button>
+                <button type="button" class="chip-btn ${d.mode === 'team_americano' ? 'selected' : ''}" data-mode="team_americano">Team-Amer.</button>
+              </div>
+              <p class="muted" style="font-size:12px; margin:6px 0 0 0;">
+                ${d.mode === 'americano' ? 'Wechselnde Partner & Gegner – maximale Durchmischung.' :
+                  d.mode === 'mexicano' ? 'Runde 1 gelost, danach spielt 1+4 gegen 2+3 nach Rangliste.' :
+                  'Feste 2er-Teams spielen gegeneinander. Teamwertung.'}
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label class="label">Anzahl Plätze (1 bis 6)</label>
+              <div class="seg-grid-6">
+                ${[1, 2, 3, 4, 5, 6].map(n => `
+                  <button type="button" class="chip-btn ${d.courts === n ? 'selected' : ''}" data-courts="${n}">${n}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="label">Punkte pro Spiel</label>
+              <div class="seg-grid-5">
+                ${[16, 21, 24, 32].map(pts => `
+                  <button type="button" class="chip-btn ${d.pointsPerMatch === pts && !d.customPoints ? 'selected' : ''}" data-pts="${pts}">${pts}</button>
+                `).join('')}
+                <button type="button" class="chip-btn ${d.customPoints ? 'selected' : ''}" id="btn-custom-pts">${d.customPoints ? d.pointsPerMatch : 'Eigener'}</button>
+              </div>
+              ${d.customPoints ? `
+                <div style="margin-top:8px;">
+                  <input type="number" id="input-custom-pts" class="input" min="4" max="99" placeholder="Eigene Punktzahl (z. B. 18)" value="${d.pointsPerMatch}" />
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <div class="flex-between">
+                <label class="label" style="margin:0;">Anzahl Runden</label>
+                <span class="badge-info">Vorschlag: ${suggestRounds(d.mode, count, d.courts)} Runden</span>
+              </div>
+              <div class="flex-gap" style="margin-top:8px;">
+                <button type="button" class="btn-icon" id="btn-rounds-minus">−</button>
+                <input type="number" id="input-rounds" class="input" style="text-align:center; font-weight:800;" min="1" max="40" value="${d.rounds}" />
+                <button type="button" class="btn-icon" id="btn-rounds-plus">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <span>Spieler auswählen (${count}/24)</span>
+              <button type="button" class="btn-secondary btn-sm" id="btn-quick-add-player">+ Neu</button>
+            </div>
+            ${state.players.length === 0 ? `
+              <p class="muted">Noch keine Spieler angelegt. Tippe auf <strong>+ Neu</strong> oder wechsle unten zu <strong>Spieler</strong>.</p>
+            ` : `
+              <div class="player-select-grid">
+                ${state.players.map(p => {
+                  const sel = d.selectedPlayerIds.includes(p.id);
+                  return `
+                    <button type="button" class="player-toggle ${sel ? 'selected' : ''}" data-pid="${p.id}">
+                      <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}</span>
+                      <span class="check-dot">${sel ? '✓' : ''}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+
+        // Feste Teams Zuweisung bei Team-Americano
+        if (d.mode === 'team_americano' && count >= 4) {
+          html += `
+            <div class="card">
+              <div class="section-title">
+                <span>Feste 2er-Teams</span>
+                <button type="button" class="btn-secondary btn-sm" id="btn-shuffle-teams">🎲 Mischen</button>
+              </div>
+              ${count % 2 !== 0 ? `<p style="color:var(--danger); font-size:13px; font-weight:700;">Für Team-Americano wird eine gerade Spieleranzahl benötigt (aktuell ${count}).</p>` : ''}
+              <div id="fixed-teams-list">
+                ${d.fixedTeams.map((pair, idx) => {
+                  const p1 = state.players.find(x => x.id === pair[0]);
+                  const p2 = state.players.find(x => x.id === pair[1]);
+                  return `
+                    <div class="team-pair-row">
+                      <div>
+                        <span class="badge-info" style="margin-right:6px;">Team ${idx + 1}</span>
+                        <strong>${escapeHtml(p1 ? p1.name : '?')} & ${escapeHtml(p2 ? p2.name : '?')}</strong>
+                      </div>
+                      <button type="button" class="btn-outline btn-sm" data-swap-team="${idx}">Tauschen</button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        html += `
+          <button type="button" class="btn-primary" id="btn-start-tournament" style="font-size:17px; min-height:54px;">
+            🎾 Turnier starten (${count} Spieler)
+          </button>
+        `;
+
+        container.innerHTML = html;
+
+        // Bindings Setup Form
+        document.getElementById('draft-name').oninput = e => {
+          d.name = e.target.value;
+          saveState();
+        };
+        document.getElementById('draft-date').onchange = e => {
+          d.date = e.target.value;
+          saveState();
+        };
+
+        container.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.onclick = () => {
+            d.mode = btn.getAttribute('data-mode');
+            d.roundsManuallySet = false;
+            saveState();
+            renderTournamentView();
+          };
+        });
+
+        container.querySelectorAll('[data-courts]').forEach(btn => {
+          btn.onclick = () => {
+            d.courts = parseInt(btn.getAttribute('data-courts'), 10);
+            d.roundsManuallySet = false;
+            saveState();
+            renderTournamentView();
+          };
+        });
+
+        container.querySelectorAll('[data-pts]').forEach(btn => {
+          btn.onclick = () => {
+            d.pointsPerMatch = parseInt(btn.getAttribute('data-pts'), 10);
+            d.customPoints = false;
+            saveState();
+            renderTournamentView();
+          };
+        });
+
+        document.getElementById('btn-custom-pts').onclick = () => {
+          d.customPoints = true;
+          saveState();
+          renderTournamentView();
+        };
+
+        const customPtsInput = document.getElementById('input-custom-pts');
+        if (customPtsInput) {
+          customPtsInput.oninput = e => {
+            const val = parseInt(e.target.value, 10);
+            if (val >= 2 && val <= 999) {
+              d.pointsPerMatch = val;
+              saveState();
+            }
+          };
+        }
+
+        document.getElementById('btn-rounds-minus').onclick = () => {
+          if (d.rounds > 1) {
+            d.rounds--;
+            d.roundsManuallySet = true;
+            saveState();
+            renderTournamentView();
+          }
+        };
+        document.getElementById('btn-rounds-plus').onclick = () => {
+          if (d.rounds < 50) {
+            d.rounds++;
+            d.roundsManuallySet = true;
+            saveState();
+            renderTournamentView();
+          }
+        };
+        document.getElementById('input-rounds').onchange = e => {
+          const val = parseInt(e.target.value, 10);
+          if (val >= 1 && val <= 50) {
+            d.rounds = val;
+            d.roundsManuallySet = true;
+            saveState();
+          }
+        };
+
+        container.querySelectorAll('.player-toggle').forEach(btn => {
+          btn.onclick = () => {
+            const pid = btn.getAttribute('data-pid');
+            const idx = d.selectedPlayerIds.indexOf(pid);
+            if (idx >= 0) {
+              d.selectedPlayerIds.splice(idx, 1);
+            } else {
+              if (d.selectedPlayerIds.length >= 24) {
+                showToast('Maximal 24 Spieler möglich');
+                return;
+              }
+              d.selectedPlayerIds.push(pid);
+            }
+            d.roundsManuallySet = false;
+            saveState();
+            renderTournamentView();
+          };
+        });
+
+        document.getElementById('btn-quick-add-player').onclick = openQuickAddPlayerModal;
+
+        const btnShuffle = document.getElementById('btn-shuffle-teams');
+        if (btnShuffle) {
+          btnShuffle.onclick = () => {
+            const arr = d.selectedPlayerIds.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            d.fixedTeams = [];
+            for (let i = 0; i + 1 < arr.length; i += 2) {
+              d.fixedTeams.push([arr[i], arr[i + 1]]);
+            }
+            saveState();
+            renderTournamentView();
+          };
+        }
+
+        container.querySelectorAll('[data-swap-team]').forEach(btn => {
+          btn.onclick = () => {
+            const idx = parseInt(btn.getAttribute('data-swap-team'), 10);
+            openSwapTeamModal(idx);
+          };
+        });
+
+        document.getElementById('btn-start-tournament').onclick = startNewTournament;
+      }
+
+      function syncDraftTeams() {
+        const d = state.draft;
+        const selectedSet = new Set(d.selectedPlayerIds);
+        // Bestehende Paare behalten, falls beide noch gewählt sind
+        const validPairs = [];
+        const used = new Set();
+
+        (d.fixedTeams || []).forEach(pair => {
+          if (pair.length === 2 && selectedSet.has(pair[0]) && selectedSet.has(pair[1]) && !used.has(pair[0]) && !used.has(pair[1])) {
+            validPairs.push([pair[0], pair[1]]);
+            used.add(pair[0]);
+            used.add(pair[1]);
+          }
+        });
+
+        const remaining = d.selectedPlayerIds.filter(id => !used.has(id));
+        for (let i = 0; i + 1 < remaining.length; i += 2) {
+          validPairs.push([remaining[i], remaining[i + 1]]);
+        }
+        d.fixedTeams = validPairs;
+      }
+
+      function startNewTournament() {
+        const d = state.draft;
+        const count = d.selectedPlayerIds.length;
+        if (count < 4) {
+          showToast('Bitte mindestens 4 Spieler auswählen');
+          return;
+        }
+        if (count > 24) {
+          showToast('Maximal 24 Spieler erlaubt');
+          return;
+        }
+        if (d.mode === 'team_americano' && count % 2 !== 0) {
+          showToast('Team-Americano braucht eine gerade Spielerzahl');
+          return;
+        }
+        const pts = parseInt(d.pointsPerMatch, 10);
+        if (!pts || pts < 2) {
+          showToast('Bitte gültige Punktzahl eingeben');
+          return;
+        }
+
+        const participants = d.selectedPlayerIds.map(pid => {
+          const p = state.players.find(x => x.id === pid);
+          return { id: p.id, name: p.name, active: true };
+        });
+
+        const teams = d.mode === 'team_americano'
+          ? d.fixedTeams.map(pair => ({ id: uid(), players: [pair[0], pair[1]], active: true }))
+          : [];
+
+        const tName = d.name.trim() || ('Padel Turnier ' + d.date.split('-').reverse().join('.'));
+
+        const tournament = {
+          id: uid(),
+          name: tName,
+          date: d.date,
+          mode: d.mode,
+          courts: d.courts,
+          pointsPerMatch: pts,
+          plannedRounds: d.rounds,
+          participants,
+          teams,
+          rounds: [],
+          createdAt: new Date().toISOString()
+        };
+
+        // Bei Mexicano wird Runde 1 sofort erzeugt, weitere Runden nach Ergebniseingabe.
+        // Bei Americano und Team-Americano werden alle geplanten Runden direkt im Voraus berechnet.
+        if (tournament.mode === 'mexicano') {
+          tournament.rounds.push(generateRound(tournament, 0));
+        } else {
+          for (let r = 0; r < tournament.plannedRounds; r++) {
+            tournament.rounds.push(generateRound(tournament, r));
+          }
+        }
+
+        state.activeTournament = tournament;
+        viewingRoundIndex = 0;
+        resetTimer();
+        saveState();
+        renderAll();
+        showToast('Turnier gestartet!');
+      }
+
+      /* =========================================================
+         8. MODALS: PUNKTEEINGABE, SPIELER +/- , TIMER, ABSCHLUSS
+      ========================================================= */
+      function openModal(html) {
+        const backdrop = document.getElementById('modal-backdrop');
+        const content = document.getElementById('modal-content');
+        content.innerHTML = html;
+        backdrop.classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('modal-backdrop').classList.remove('open');
+      }
+
+      document.getElementById('modal-backdrop').onclick = e => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      };
+
+      function openScoreModal(matchId) {
+        const t = state.activeTournament;
+        if (!t) return;
+        const round = t.rounds[viewingRoundIndex];
+        const match = round.matches.find(m => m.id === matchId);
+        if (!match) return;
+
+        const maxPts = t.pointsPerMatch;
+        let currentA = match.scoreA !== null ? match.scoreA : Math.floor(maxPts / 2);
+        let currentB = maxPts - currentA;
+
+        const teamANames = `${getPlayerName(t, match.teamA[0])} & ${getPlayerName(t, match.teamA[1])}`;
+        const teamBNames = `${getPlayerName(t, match.teamB[0])} & ${getPlayerName(t, match.teamB[1])}`;
+
+        function renderKeypad() {
+          let buttonsHtml = '';
+          for (let i = 0; i <= maxPts; i++) {
+            buttonsHtml += `<button type="button" class="key-btn ${i === currentA ? 'active-val' : ''}" data-val="${i}">${i}</button>`;
+          }
+
+          openModal(`
+            <div class="flex-between" style="margin-bottom:12px;">
+              <strong style="font-size:18px;">Platz ${match.court} • Ergebnis</strong>
+              <button type="button" class="btn-icon" id="modal-close-x">✕</button>
+            </div>
+            <p class="muted" style="margin-top:0; font-size:13px;">Tippe die Punkte von Team 1 an – Team 2 wird automatisch berechnet (Summe: ${maxPts}).</p>
+
+            <div class="score-preview">
+              <div>
+                <div style="font-size:13px; font-weight:700; margin-bottom:4px;">${escapeHtml(teamANames)}</div>
+                <div class="score-big">${currentA}</div>
+              </div>
+              <div style="font-size:24px; font-weight:900; color:var(--text-secondary);">:</div>
+              <div>
+                <div style="font-size:13px; font-weight:700; margin-bottom:4px;">${escapeHtml(teamBNames)}</div>
+                <div class="score-big">${currentB}</div>
+              </div>
+            </div>
+
+            <div class="keypad-grid" style="${maxPts > 25 ? 'max-height:240px; overflow-y:auto;' : ''}">
+              ${buttonsHtml}
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 2fr; gap:10px;">
+              <button type="button" class="btn-danger" id="btn-clear-score">Löschen</button>
+              <button type="button" class="btn-primary" id="btn-save-score">✓ Speichern (${currentA}:${currentB})</button>
+            </div>
+          `);
+
+          document.getElementById('modal-close-x').onclick = closeModal;
+          document.querySelectorAll('.key-btn').forEach(btn => {
+            btn.onclick = () => {
+              currentA = parseInt(btn.getAttribute('data-val'), 10);
+              currentB = maxPts - currentA;
+              renderKeypad();
+            };
+          });
+
+          document.getElementById('btn-clear-score').onclick = () => {
+            match.scoreA = null;
+            match.scoreB = null;
+            saveState();
+            closeModal();
+            renderAll();
+          };
+
+          document.getElementById('btn-save-score').onclick = () => {
+            match.scoreA = currentA;
+            match.scoreB = currentB;
+            saveState();
+            closeModal();
+            renderAll();
+            showToast(`Ergebnis ${currentA}:${currentB} gespeichert`);
+          };
+        }
+
+        renderKeypad();
+      }
+
+      // Spieler während des laufenden Turniers hinzufügen oder abmelden
+      // Gespielte / angefangene Runden bleiben unverändert!
+      function openManageRosterModal() {
+        const t = state.activeTournament;
+        if (!t) return;
+
+        const existingIds = new Set(t.participants.map(p => p.id));
+        const availableToAdd = state.players.filter(p => !existingIds.has(p.id));
+
+        let html = `
+          <div class="flex-between" style="margin-bottom:10px;">
+            <strong style="font-size:18px;">Spieler im Turnier</strong>
+            <button type="button" class="btn-icon" id="modal-close-x">✕</button>
+          </div>
+          <p class="muted" style="margin-top:0; font-size:13px;">
+            Bereits gespielte Runden bleiben unverändert. Zukünftige ungespielte Runden werden automatisch neu geplant.
+          </p>
+
+          <div class="label">Aktuelle Teilnehmer</div>
+          <div style="margin-bottom:14px;">
+            ${t.participants.map(p => {
+              const isActive = p.active !== false;
+              return `
+                <div class="flex-between" style="padding:8px 0; border-bottom:1px solid var(--border);">
+                  <div>
+                    <strong style="${!isActive ? 'text-decoration:line-through; opacity:0.6;' : ''}">${escapeHtml(p.name)}</strong>
+                    <span class="badge-info" style="margin-left:6px;">${isActive ? 'Aktiv' : 'Abgemeldet'}</span>
+                  </div>
+                  ${t.mode !== 'team_americano' ? `
+                    <button type="button" class="btn-sm ${isActive ? 'btn-danger' : 'btn-secondary'}" data-toggle-participant="${p.id}">
+                      ${isActive ? 'Abmelden' : 'Reaktivieren'}
+                    </button>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        if (t.mode !== 'team_americano') {
+          html += `
+            <div class="label">Spieler nachmelden</div>
+            <form id="form-late-player" class="flex-gap" style="margin-bottom:10px;">
+              <input type="text" id="input-late-name" class="input" placeholder="Neuer Name..." />
+              <button type="submit" class="btn-primary" style="width:auto;">+ Rein</button>
+            </form>
+            ${availableToAdd.length > 0 ? `
+              <div class="player-select-grid">
+                ${availableToAdd.map(p => `
+                  <button type="button" class="btn-secondary btn-sm" data-add-existing="${p.id}">+ ${escapeHtml(p.name)}</button>
+                `).join('')}
+              </div>
+            ` : ''}
+          `;
+        } else {
+          html += `<p class="muted" style="font-size:13px;">Hinweis: Im Team-Americano sind Teams fest verknüpft.</p>`;
+        }
+
+        openModal(html);
+        document.getElementById('modal-close-x').onclick = closeModal;
+
+        // Hilfsfunktion: Regeneriert nur Runden, in denen noch KEIN Ergebnis eingetragen wurde
+        function regenerateFutureUnplayedRounds() {
+          const activeCount = t.participants.filter(p => p.active !== false).length;
+          if (activeCount < 4) {
+            showToast('Achtung: Weniger als 4 aktive Spieler!');
+            return;
+          }
+          for (let r = 0; r < t.rounds.length; r++) {
+            const round = t.rounds[r];
+            const hasAnyScore = round.matches.some(m => m.scoreA !== null || m.scoreB !== null);
+            if (!hasAnyScore) {
+              t.rounds[r] = generateRound(t, r);
+            }
+          }
+        }
+
+        document.querySelectorAll('[data-toggle-participant]').forEach(btn => {
+          btn.onclick = () => {
+            const pid = btn.getAttribute('data-toggle-participant');
+            const part = t.participants.find(x => x.id === pid);
+            if (!part) return;
+            const currentlyActive = part.active !== false;
+            const activeCount = t.participants.filter(p => p.active !== false).length;
+            if (currentlyActive && activeCount <= 4) {
+              showToast('Mindestens 4 aktive Spieler nötig');
+              return;
+            }
+            part.active = !currentlyActive;
+            regenerateFutureUnplayedRounds();
+            saveState();
+            openManageRosterModal();
+            renderAll();
+            showToast(part.active ? `${part.name} wieder dabei` : `${part.name} abgemeldet`);
+          };
+        });
+
+        document.querySelectorAll('[data-add-existing]').forEach(btn => {
+          btn.onclick = () => {
+            const pid = btn.getAttribute('data-add-existing');
+            const p = state.players.find(x => x.id === pid);
+            if (!p) return;
+            if (t.participants.length >= 24) {
+              showToast('Maximal 24 Spieler');
+              return;
+            }
+            t.participants.push({ id: p.id, name: p.name, active: true });
+            regenerateFutureUnplayedRounds();
+            saveState();
+            openManageRosterModal();
+            renderAll();
+            showToast(`${p.name} hinzugefügt`);
+          };
+        });
+
+        const lateForm = document.getElementById('form-late-player');
+        if (lateForm) {
+          lateForm.onsubmit = e => {
+            e.preventDefault();
+            const inp = document.getElementById('input-late-name');
+            const name = inp.value.trim();
+            if (!name) return;
+            if (state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+              showToast('Name existiert bereits in der Liste');
+              return;
+            }
+            const newPlayer = { id: uid(), name };
+            state.players.push(newPlayer);
+            t.participants.push({ id: newPlayer.id, name: newPlayer.name, active: true });
+            regenerateFutureUnplayedRounds();
+            saveState();
+            openManageRosterModal();
+            renderAll();
+            showToast(`${name} nachgemeldet`);
+          };
+        }
+      }
+
+      function openTimerModal() {
+        openModal(`
+          <div class="flex-between" style="margin-bottom:12px;">
+            <strong style="font-size:18px;">Rundentimer einstellen</strong>
+            <button type="button" class="btn-icon" id="modal-close-x">✕</button>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;">
+            ${[8, 10, 12, 15, 18, 20].map(m => `
+              <button type="button" class="btn-secondary" data-timer-min="${m}">${m} Min.</button>
+            `).join('')}
+          </div>
+        `);
+        document.getElementById('modal-close-x').onclick = closeModal;
+        document.querySelectorAll('[data-timer-min]').forEach(btn => {
+          btn.onclick = () => setTimerMinutes(parseInt(btn.getAttribute('data-timer-min'), 10));
+        });
+      }
+
+      function openQuickAddPlayerModal() {
+        openModal(`
+          <div class="flex-between" style="margin-bottom:12px;">
+            <strong style="font-size:18px;">Neuen Spieler anlegen</strong>
+            <button type="button" class="btn-icon" id="modal-close-x">✕</button>
+          </div>
+          <form id="modal-quick-player-form">
+            <input type="text" id="modal-player-input" class="input" placeholder="Spielername" style="margin-bottom:12px;" autofocus />
+            <button type="submit" class="btn-primary">Speichern & auswählen</button>
+          </form>
+        `);
+        document.getElementById('modal-close-x').onclick = closeModal;
+        document.getElementById('modal-quick-player-form').onsubmit = e => {
+          e.preventDefault();
+          const name = document.getElementById('modal-player-input').value.trim();
+          if (!name) return;
+          if (state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+            showToast('Diesen Namen gibt es schon!');
+            return;
+          }
+          const np = { id: uid(), name };
+          state.players.push(np);
+          if (state.draft.selectedPlayerIds.length < 24) {
+            state.draft.selectedPlayerIds.push(np.id);
+          }
+          state.draft.roundsManuallySet = false;
+          saveState();
+          closeModal();
+          renderAll();
+          showToast(`${name} hinzugefügt`);
+        };
+      }
+
+      function openSwapTeamModal(teamIdx) {
+        const d = state.draft;
+        const currentPair = d.fixedTeams[teamIdx];
+        if (!currentPair) return;
+
+        openModal(`
+          <div class="flex-between" style="margin-bottom:12px;">
+            <strong style="font-size:18px;">Team ${teamIdx + 1} anpassen</strong>
+            <button type="button" class="btn-icon" id="modal-close-x">✕</button>
+          </div>
+          <p class="muted" style="margin-top:0;">Wähle den zweiten Spieler für Team ${teamIdx + 1}:</p>
+          <div style="display:grid; gap:8px;">
+            ${d.selectedPlayerIds.filter(id => id !== currentPair[0]).map(pid => {
+              const pl = state.players.find(x => x.id === pid);
+              return `<button type="button" class="btn-secondary" data-pick-partner="${pid}">${escapeHtml(pl ? pl.name : '')}</button>`;
+            }).join('')}
+          </div>
+        `);
+        document.getElementById('modal-close-x').onclick = closeModal;
+        document.querySelectorAll('[data-pick-partner]').forEach(btn => {
+          btn.onclick = () => {
+            const newPartnerId = btn.getAttribute('data-pick-partner');
+            const oldPartnerId = currentPair[1];
+            // Partner im anderen Team tauschen
+            for (let i = 0; i < d.fixedTeams.length; i++) {
+              if (i === teamIdx) continue;
+              if (d.fixedTeams[i][0] === newPartnerId) d.fixedTeams[i][0] = oldPartnerId;
+              else if (d.fixedTeams[i][1] === newPartnerId) d.fixedTeams[i][1] = oldPartnerId;
+            }
+            d.fixedTeams[teamIdx][1] = newPartnerId;
+            saveState();
+            closeModal();
+            renderTournamentView();
+          };
+        });
+      }
+
+      function openFinishConfirmModal() {
+        const t = state.activeTournament;
+        if (!t) return;
+        openConfirmModal(
+          'Turnier abschließen?',
+          'Das Turnier wird beendet, im Verlauf gespeichert und das Siegerpodest angezeigt.',
+          '🏆 Turnier abschließen',
+          () => {
+            t.finishedAt = new Date().toISOString();
+            state.history.unshift(t);
+            state.activeTournament = null;
+            viewingHistoryId = t.id;
+            saveState();
+            switchTab('history');
+            showToast('Turnier im Verlauf gespeichert!');
+          }
+        );
+      }
+
+      function openConfirmModal(title, message, confirmLabel, onConfirm) {
+        openModal(`
+          <strong style="display:block; font-size:19px; margin-bottom:8px;">${escapeHtml(title)}</strong>
+          <p class="muted" style="margin-top:0; margin-bottom:18px;">${escapeHtml(message)}</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <button type="button" class="btn-secondary" id="confirm-no">Abbrechen</button>
+            <button type="button" class="btn-primary" id="confirm-yes">${escapeHtml(confirmLabel)}</button>
+          </div>
+        `);
+        document.getElementById('confirm-no').onclick = closeModal;
+        document.getElementById('confirm-yes').onclick = () => {
+          closeModal();
+          onConfirm();
+        };
+      }
+
+      /* =========================================================
+         9. RENDERING: TAB 2 - LIVE RANGLISTE
+      ========================================================= */
+      function renderStandingsView() {
+        const container = document.getElementById('standings-container');
+        const t = state.activeTournament;
+
+        if (!t) {
+          container.innerHTML = `
+            <div class="card" style="text-align:center; padding:28px 16px;">
+              <div style="font-size:36px; margin-bottom:8px;">🏆</div>
+              <strong>Kein aktives Turnier</strong>
+              <p class="muted">Starte zuerst ein Turnier im Tab <strong>Turnier</strong> oder schau dir abgeschlossene Ergebnisse im <strong>Verlauf</strong> an.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const rows = calculateStandings(t);
+        const unequal = rows._unequalGames;
+
+        container.innerHTML = `
+          <div class="card">
+            <div class="section-title">
+              <span>Live-Rangliste</span>
+              <button type="button" class="btn-secondary btn-sm" id="btn-share-live">📤 Teilen</button>
+            </div>
+            ${unequal ? `<p class="muted" style="font-size:12px; margin-top:0;">Ungleiche Spielanzahl – Sortierung nach Schnitt pro Spiel (Ø).</p>` : ''}
+            ${buildStandingsTableHtml(rows, unequal)}
+          </div>
+        `;
+
+        document.getElementById('btn-share-live').onclick = () => shareTournamentText(t, rows);
+      }
+
+      function buildStandingsTableHtml(rows, unequal) {
+        return `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th style="text-align:right;">Sp.</th>
+                  <th style="text-align:right;">S</th>
+                  <th style="text-align:right;">Diff</th>
+                  ${unequal ? '<th style="text-align:right;">Ø</th>' : ''}
+                  <th style="text-align:right;">Pkt</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((r, idx) => {
+                  const rank = idx + 1;
+                  const rankCls = rank === 1 ? 'rank-1' : (rank === 2 ? 'rank-2' : (rank === 3 ? 'rank-3' : ''));
+                  const diffStr = r.diff > 0 ? `+${r.diff}` : `${r.diff}`;
+                  return `
+                    <tr>
+                      <td><span class="rank-badge ${rankCls}">${rank}</span></td>
+                      <td>${escapeHtml(r.name)}</td>
+                      <td style="text-align:right;">${r.games}</td>
+                      <td style="text-align:right;">${r.wins}</td>
+                      <td style="text-align:right;">${diffStr}</td>
+                      ${unequal ? `<td style="text-align:right;">${r.avg.toFixed(1)}</td>` : ''}
+                      <td style="text-align:right; font-weight:900;">${r.pointsFor}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         10. RENDERING: TAB 3 - SPIELERVERWALTUNG
+      ========================================================= */
+      function renderPlayersView() {
+        document.getElementById('players-count').textContent = state.players.length;
+        const list = document.getElementById('players-list');
+
+        if (state.players.length === 0) {
+          list.innerHTML = `<p class="muted">Noch keine Spieler gespeichert.</p>`;
+          return;
+        }
+
+        const sorted = state.players.slice().sort((a, b) => a.name.localeCompare(b.name, 'de'));
+        list.innerHTML = sorted.map(p => `
+          <div class="flex-between" style="padding:10px 0; border-bottom:1px solid var(--border);">
+            <strong style="font-size:16px;">${escapeHtml(p.name)}</strong>
+            <div class="flex-gap">
+              <button type="button" class="btn-secondary btn-sm" data-rename-player="${p.id}">✏️ Umbenennen</button>
+              <button type="button" class="btn-danger btn-sm" data-delete-player="${p.id}">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-rename-player]').forEach(btn => {
+          btn.onclick = () => {
+            const pid = btn.getAttribute('data-rename-player');
+            const player = state.players.find(x => x.id === pid);
+            if (!player) return;
+            openModal(`
+              <div class="flex-between" style="margin-bottom:12px;">
+                <strong style="font-size:18px;">Spieler umbenennen</strong>
+                <button type="button" class="btn-icon" id="modal-close-x">✕</button>
+              </div>
+              <form id="form-rename-player">
+                <input type="text" id="input-rename-val" class="input" value="${escapeHtml(player.name)}" style="margin-bottom:12px;" />
+                <button type="submit" class="btn-primary">Speichern</button>
+              </form>
+            `);
+            document.getElementById('modal-close-x').onclick = closeModal;
+            document.getElementById('form-rename-player').onsubmit = e => {
+              e.preventDefault();
+              const newName = document.getElementById('input-rename-val').value.trim();
+              if (!newName) return;
+              if (state.players.some(x => x.id !== pid && x.name.toLowerCase() === newName.toLowerCase())) {
+                showToast('Name bereits vergeben!');
+                return;
+              }
+              player.name = newName;
+              // Auch im aktiven Turnier aktualisieren, falls vorhanden
+              if (state.activeTournament) {
+                const tp = state.activeTournament.participants.find(x => x.id === pid);
+                if (tp) tp.name = newName;
+              }
+              saveState();
+              closeModal();
+              renderAll();
+              showToast('Name geändert');
+            };
+          };
+        });
+
+        list.querySelectorAll('[data-delete-player]').forEach(btn => {
+          btn.onclick = () => {
+            const pid = btn.getAttribute('data-delete-player');
+            const player = state.players.find(x => x.id === pid);
+            if (!player) return;
+            openConfirmModal(
+              'Spieler löschen?',
+              `Möchtest du "${player.name}" dauerhaft aus deiner Spielerliste entfernen?`,
+              'Löschen',
+              () => {
+                state.players = state.players.filter(x => x.id !== pid);
+                state.draft.selectedPlayerIds = state.draft.selectedPlayerIds.filter(id => id !== pid);
+                saveState();
+                renderAll();
+                showToast('Spieler gelöscht');
+              }
+            );
+          };
+        });
+      }
+
+      document.getElementById('form-add-player').onsubmit = e => {
+        e.preventDefault();
+        const input = document.getElementById('input-player-name');
+        const name = input.value.trim();
+        if (!name) return;
+
+        if (state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+          showToast('Dieser Spieler existiert bereits!');
+          return;
+        }
+
+        state.players.push({ id: uid(), name });
+        input.value = '';
+        saveState();
+        renderAll();
+        showToast(`${name} gespeichert`);
+      };
+
+      /* =========================================================
+         11. RENDERING: TAB 4 - VERLAUF, SIEGERPODEST & BACKUP
+      ========================================================= */
+      function renderHistoryView() {
+        const container = document.getElementById('history-list');
+
+        if (state.history.length === 0) {
+          container.innerHTML = `<p class="muted" style="margin-bottom:0;">Noch keine abgeschlossenen Turniere vorhanden.</p>`;
+          return;
+        }
+
+        // Detailansicht eines abgeschlossenen Turniers inkl. Siegerpodest
+        if (viewingHistoryId) {
+          const item = state.history.find(h => h.id === viewingHistoryId);
+          if (item) {
+            const rows = calculateStandings(item);
+            const first = rows[0];
+            const second = rows[1];
+            const third = rows[2];
+
+            container.innerHTML = `
+              <button type="button" class="btn-secondary btn-sm" id="btn-back-history" style="margin-bottom:12px;">← Alle Turniere</button>
+              <div style="margin-bottom:8px;">
+                <strong style="font-size:19px; display:block;">${escapeHtml(item.name)}</strong>
+                <span class="muted">${item.date.split('-').reverse().join('.')} • ${item.rounds.length} Runden</span>
+              </div>
+
+              <!-- Siegerpodest -->
+              <div class="podium">
+                <div class="podium-step podium-2">
+                  <div class="podium-medal">🥈</div>
+                  <div class="podium-name">${second ? escapeHtml(second.name) : '–'}</div>
+                  <div class="podium-pts">${second ? `${second.pointsFor} Pkt` : ''}</div>
+                </div>
+                <div class="podium-step podium-1">
+                  <div class="podium-medal">🥇</div>
+                  <div class="podium-name">${first ? escapeHtml(first.name) : '–'}</div>
+                  <div class="podium-pts">${first ? `${first.pointsFor} Pkt` : ''}</div>
+                </div>
+                <div class="podium-step podium-3">
+                  <div class="podium-medal">🥉</div>
+                  <div class="podium-name">${third ? escapeHtml(third.name) : '–'}</div>
+                  <div class="podium-pts">${third ? `${third.pointsFor} Pkt` : ''}</div>
+                </div>
+              </div>
+
+              ${buildStandingsTableHtml(rows, rows._unequalGames)}
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+                <button type="button" class="btn-primary" id="btn-share-history">📤 Ergebnisse teilen</button>
+                <button type="button" class="btn-danger" id="btn-delete-history">🗑️ Löschen</button>
+              </div>
+            `;
+
+            document.getElementById('btn-back-history').onclick = () => {
+              viewingHistoryId = null;
+              renderHistoryView();
+            };
+            document.getElementById('btn-share-history').onclick = () => shareTournamentText(item, rows);
+            document.getElementById('btn-delete-history').onclick = () => {
+              openConfirmModal(
+                'Turnier aus Verlauf löschen?',
+                `Möchtest du "${item.name}" unwiderruflich löschen?`,
+                'Löschen',
+                () => {
+                  state.history = state.history.filter(x => x.id !== item.id);
+                  viewingHistoryId = null;
+                  saveState();
+                  renderHistoryView();
+                  showToast('Turnier gelöscht');
+                }
+              );
+            };
+            return;
+          } else {
+            viewingHistoryId = null;
+          }
+        }
+
+        // Listenansicht
+        container.innerHTML = state.history.map(item => {
+          const rows = calculateStandings(item);
+          const winner = rows[0] ? rows[0].name : '–';
+          return `
+            <div class="flex-between" style="padding:12px 0; border-bottom:1px solid var(--border);">
+              <div style="flex:1; cursor:pointer;" data-open-history="${item.id}">
+                <strong style="display:block; font-size:16px;">${escapeHtml(item.name)}</strong>
+                <span class="muted" style="font-size:13px;">${item.date.split('-').reverse().join('.')} • 🥇 ${escapeHtml(winner)}</span>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" data-open-history="${item.id}">Ansehen</button>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-open-history]').forEach(el => {
+          el.onclick = () => {
+            viewingHistoryId = el.getAttribute('data-open-history');
+            renderHistoryView();
+          };
+        });
+      }
+
+      /* =========================================================
+         12. iPHONE TEILEN (WHATSAPP / NACHRICHTEN) & BACKUP
+      ========================================================= */
+      function shareTournamentText(tournament, rows) {
+        const dateFormatted = tournament.date.split('-').reverse().join('.');
+        let text = `🎾 *${tournament.name}* (${dateFormatted})\n\n🏆 *Endstand:*\n`;
+        rows.forEach((r, idx) => {
+          const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `${idx + 1}.`));
+          const diffStr = r.diff > 0 ? `+${r.diff}` : `${r.diff}`;
+          text += `${medal} ${r.name}: ${r.pointsFor} Pkt (${r.wins}S, Diff ${diffStr})\n`;
+        });
+        text += `\nOrganisiert mit Padel Planer`;
+
+        if (navigator.share) {
+          navigator.share({
+            title: tournament.name,
+            text: text
+          }).catch(() => {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Ergebnisse in Zwischenablage kopiert!');
+          });
+        }
+      }
+
+      // Backup Export
+      document.getElementById('btn-export-data').onclick = () => {
+        const dataStr = JSON.stringify(state, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `padel-planer-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup-Datei erstellt');
+      };
+
+      // Backup Import
+      document.getElementById('btn-import-trigger').onclick = () => {
+        document.getElementById('input-import-file').click();
+      };
+
+      document.getElementById('input-import-file').onchange = e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (!imported || !Array.isArray(imported.players) || !Array.isArray(imported.history)) {
+              throw new Error('Ungültiges Format');
+            }
+            openConfirmModal(
+              'Backup wiederherstellen?',
+              'Alle aktuellen Daten auf diesem Gerät werden durch die Sicherungsdatei ersetzt.',
+              'Wiederherstellen',
+              () => {
+                state = Object.assign({}, JSON.parse(JSON.stringify(defaultState)), imported);
+                saveState();
+                applyTheme();
+                renderAll();
+                showToast('Daten erfolgreich wiederhergestellt!');
+              }
+            );
+          } catch (err) {
+            showToast('Fehler: Ungültige Backup-Datei');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      };
+
+      /* =========================================================
+         13. NAVIGATION & DESIGN-MODUS (HELL / DUNKEL)
+      ========================================================= */
+      function applyTheme() {
+        const btn = document.getElementById('btn-theme');
+        if (state.theme === 'light') {
+          document.body.classList.add('light-mode');
+          btn.textContent = '🌙';
+        } else {
+          document.body.classList.remove('light-mode');
+          btn.textContent = '☀️';
+        }
+      }
+
+      document.getElementById('btn-theme').onclick = () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      };
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+        const targetView = document.getElementById('tab-' + tabName);
+        const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+        if (targetView) targetView.classList.add('active');
+        if (targetBtn) targetBtn.classList.add('active');
+
+        renderAll();
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.onclick = () => switchTab(btn.getAttribute('data-tab'));
+      });
+
+      function renderAll() {
+        renderTournamentView();
+        renderStandingsView();
+        renderPlayersView();
+        renderHistoryView();
+      }
+
+      // Initialisierung
+      setupPwaAssets();
+      applyTheme();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
