@@ -1,8 +1,10 @@
-const CACHE_NAME = 'padel-planer-v1';
+const CACHE_NAME = 'padel-planer-v3';
 const ASSETS = [
   './',
   './index.html',
-  './sw.js'
+  './sw.js',
+  './padel%20Ball.jpeg',
+  './padel%20halle.jpeg'
 ];
 
 self.addEventListener('install', (event) => {
