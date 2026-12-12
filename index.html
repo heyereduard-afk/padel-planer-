@@ -9,53 +9,61 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Padel Planer" />
-  <meta name="theme-color" content="#0A192F" />
+  <meta name="theme-color" content="#071120" />
   <meta name="format-detection" content="telephone=no" />
 
-  <!-- Inline SVG App-Symbol (wird per JS zusätzlich in hochauflösendes PNG für Apple Touch Icon & Manifest gewandelt) -->
-  <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230A192F'/%3E%3Ccircle cx='256' cy='256' r='160' fill='%23D4FF00'/%3E%3Cpath d='M138 148c55 48 55 168 0 216M374 148c-55 48-55 168 0 216' stroke='%230A192F' stroke-width='22' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <!-- Apple Touch Icon und Manifest -->
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23071120'/%3E%3Cpath d='M80 180h352M80 332h352M180 80v352M332 80v352' stroke='rgba(212, 255, 0, 0.12)' stroke-width='8'/%3E%3Ccircle cx='256' cy='256' r='140' fill='%23D4FF00'/%3E%3Cpath d='M220 256c36 0 36-90 0-90M292 256c-36 0-36 90 0 90' stroke='%23071120' stroke-width='14' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link id="pwa-manifest" rel="manifest" href="" />
 
   <style>
     :root {
-      --bg-primary: #0A192F;
-      --bg-secondary: #112240;
-      --bg-tertiary: #1D3557;
-      --bg-card: #13284A;
+      --bg-base: #071120;
+      --bg-surface: #0E1E36;
+      --bg-surface-elevated: #162B4D;
+      --bg-card: #0F223D;
+      --bg-court: #0B2447;
       --text-primary: #F8FAFC;
       --text-secondary: #94A3B8;
       --text-muted: #64748B;
       --accent: #D4FF00;
-      --accent-hover: #C2EB00;
-      --accent-text: #0A192F;
-      --border: rgba(255, 255, 255, 0.12);
+      --accent-rgb: 212, 255, 0;
+      --accent-hover: #C0E600;
+      --accent-text: #071120;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-accent: rgba(212, 255, 0, 0.3);
       --danger: #EF4444;
-      --danger-bg: rgba(239, 68, 68, 0.16);
-      --success: #22C55E;
-      --success-bg: rgba(34, 197, 94, 0.16);
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      --safe-top: env(safe-area-inset-top, 20px);
-      --safe-bottom: env(safe-area-inset-bottom, 20px);
-      --nav-height: 68px;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --success: #10B981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      --safe-top: env(safe-area-inset-top, 24px);
+      --safe-bottom: env(safe-area-inset-bottom, 24px);
+      --nav-height: 72px;
+      --border-radius-lg: 20px;
+      --border-radius-md: 14px;
     }
 
     body.light-mode {
-      --bg-primary: #F1F5F9;
-      --bg-secondary: #FFFFFF;
-      --bg-tertiary: #E2E8F0;
+      --bg-base: #F0F4F8;
+      --bg-surface: #FFFFFF;
+      --bg-surface-elevated: #E2EBF4;
       --bg-card: #FFFFFF;
-      --text-primary: #0A192F;
+      --bg-court: #E6EEF7;
+      --text-primary: #0C1E36;
       --text-secondary: #475569;
       --text-muted: #64748B;
-      --accent: #0A192F;
-      --accent-hover: #172A45;
+      --accent: #0C1E36;
+      --accent-rgb: 12, 30, 54;
+      --accent-hover: #1A365D;
       --accent-text: #D4FF00;
-      --border: rgba(10, 25, 47, 0.14);
+      --border: rgba(12, 30, 54, 0.12);
+      --border-accent: rgba(12, 30, 54, 0.25);
       --danger: #DC2626;
-      --danger-bg: rgba(220, 38, 38, 0.12);
-      --success: #16A34A;
-      --success-bg: rgba(22, 163, 74, 0.12);
-      --shadow: 0 4px 16px rgba(10, 25, 47, 0.08);
+      --danger-bg: rgba(220, 38, 38, 0.1);
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.1);
+      --shadow: 0 6px 20px rgba(12, 30, 54, 0.08);
     }
 
     * {
@@ -74,71 +82,113 @@
       padding: 0;
       width: 100%;
       min-height: 100%;
-      background-color: var(--bg-primary);
+      background-color: var(--bg-base);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
       font-size: 16px;
       line-height: 1.4;
       overscroll-behavior-y: none;
     }
 
-    /* Header */
+    /* Header & Hero-Bereich */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--bg-secondary);
+      background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(14, 30, 54, 0.95) 100%);
       border-bottom: 1px solid var(--border);
-      padding: calc(var(--safe-top) + 10px) 16px 12px 16px;
+      padding: calc(var(--safe-top) + 12px) 16px 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    body.light-mode .app-header {
+      background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(255, 255, 255, 0.95) 100%);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: #D4FF00;
-      color: #0A192F;
+    .brand-icon-wrapper {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #D4FF00 0%, #B8DE00 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(212, 255, 0, 0.25);
+    }
+
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
     }
 
     .brand-title {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .brand-sub {
       font-size: 11px;
-      color: var(--text-secondary);
-      display: block;
+      font-weight: 600;
+      color: #D4FF00;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
 
-    .header-actions {
+    body.light-mode .brand-sub {
+      color: #0C1E36;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      height: 140px;
+      position: relative;
+      background-color: #071120;
+      background-image: linear-gradient(180deg, rgba(7, 17, 32, 0.3) 0%, #071120 100%), url('REFD3B1006.jpg');
+      background-size: cover;
+      background-position: center;
+      border-radius: var(--border-radius-lg);
+      margin-bottom: 18px;
+      overflow: hidden;
       display: flex;
-      align-items: center;
-      gap: 8px;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-banner-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: #FFFFFF;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+      margin: 0;
+    }
+
+    .hero-banner-subtitle {
+      font-size: 13px;
+      color: #D4FF00;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
     }
 
     /* Main Container */
     .main-content {
-      padding: 16px 16px calc(var(--nav-height) + var(--safe-bottom) + 24px) 16px;
+      padding: 16px 16px calc(var(--nav-height) + var(--safe-bottom) + 32px) 16px;
       max-width: 600px;
       margin: 0 auto;
     }
@@ -149,28 +199,30 @@
 
     .tab-view.active {
       display: block;
-      animation: fadeIn 0.16s ease-out;
+      animation: tabFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Typography */
+    /* Cards & UI-Elemente */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      border-radius: var(--border-radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
     }
 
     .section-title {
       font-size: 18px;
       font-weight: 800;
-      margin: 0 0 12px 0;
+      margin: 0 0 14px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -179,24 +231,25 @@
 
     .label {
       display: block;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       color: var(--text-secondary);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
     }
 
     .muted {
       color: var(--text-secondary);
-      font-size: 14px;
+      font-size: 13px;
+      line-height: 1.45;
     }
 
-    /* Buttons (min 44px touch targets) */
+    /* Buttons */
     button, .btn {
-      min-height: 46px;
-      padding: 10px 16px;
-      border-radius: 12px;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: var(--border-radius-md);
       border: 1px solid transparent;
       font-size: 15px;
       font-weight: 700;
@@ -205,21 +258,22 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.08s ease, background-color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
     button:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent) 0%, #BFE600 100%);
       color: var(--accent-text);
+      box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.22);
       width: 100%;
     }
 
     .btn-secondary {
-      background: var(--bg-tertiary);
+      background: var(--bg-surface-elevated);
       color: var(--text-primary);
       border-color: var(--border);
     }
@@ -233,36 +287,37 @@
     .btn-danger {
       background: var(--danger-bg);
       color: var(--danger);
-      border-color: rgba(239, 68, 68, 0.35);
+      border-color: rgba(239, 68, 68, 0.25);
     }
 
     .btn-icon {
-      min-width: 44px;
-      min-height: 44px;
+      min-width: 46px;
+      min-height: 46px;
       padding: 0;
-      border-radius: 12px;
-      background: var(--bg-tertiary);
+      border-radius: var(--border-radius-md);
+      background: var(--bg-surface-elevated);
       color: var(--text-primary);
       border: 1px solid var(--border);
     }
 
     .btn-sm {
       min-height: 44px;
-      padding: 8px 12px;
-      font-size: 14px;
+      padding: 8px 14px;
+      font-size: 13px;
     }
 
-    /* Inputs & Segmented Controls */
+    /* Formulare & Eingaben */
     .input {
       width: 100%;
       min-height: 48px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 12px 16px;
+      border-radius: var(--border-radius-md);
       border: 1px solid var(--border);
-      background: var(--bg-primary);
+      background: var(--bg-base);
       color: var(--text-primary);
       font-size: 16px;
       outline: none;
+      transition: border-color 0.15s ease;
     }
 
     .input:focus {
@@ -293,23 +348,24 @@
 
     .chip-btn {
       min-height: 46px;
-      padding: 8px 6px;
-      border-radius: 12px;
-      background: var(--bg-primary);
+      padding: 8px 4px;
+      border-radius: var(--border-radius-md);
+      background: var(--bg-base);
       color: var(--text-primary);
       border: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       text-align: center;
     }
 
     .chip-btn.selected {
       background: #D4FF00;
-      color: #0A192F;
+      color: #071120;
       border-color: #D4FF00;
+      box-shadow: 0 4px 12px rgba(212, 255, 0, 0.2);
     }
 
-    /* Player Chips Selection */
+    /* Spieler-Raster */
     .player-select-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -318,9 +374,9 @@
 
     .player-toggle {
       min-height: 48px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--bg-primary);
+      padding: 10px 14px;
+      border-radius: var(--border-radius-md);
+      background: var(--bg-base);
       border: 1px solid var(--border);
       color: var(--text-primary);
       display: flex;
@@ -328,17 +384,16 @@
       justify-content: space-between;
       text-align: left;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14px;
     }
 
     .player-toggle.selected {
-      background: rgba(212, 255, 0, 0.16);
+      background: rgba(212, 255, 0, 0.08);
       border-color: #D4FF00;
-      color: var(--text-primary);
     }
 
     body.light-mode .player-toggle.selected {
-      background: #0A192F;
+      background: #0C1E36;
       color: #D4FF00;
     }
 
@@ -350,40 +405,39 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 12px;
       flex-shrink: 0;
     }
 
     .player-toggle.selected .check-dot {
       background: #D4FF00;
       border-color: #D4FF00;
-      color: #0A192F;
+      color: #071120;
       font-weight: 900;
     }
 
-    /* Team Builder for Team-Americano */
     .team-pair-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
-      background: var(--bg-primary);
+      padding: 12px 14px;
+      background: var(--bg-base);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--border-radius-md);
       margin-bottom: 8px;
       gap: 8px;
     }
 
-    /* Active Tournament Round Navigation */
+    /* Runden-Navigationsleiste */
     .round-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
       margin-bottom: 14px;
       background: var(--bg-card);
-      padding: 10px;
-      border-radius: 16px;
+      padding: 12px 14px;
+      border-radius: var(--border-radius-lg);
       border: 1px solid var(--border);
     }
 
@@ -395,6 +449,7 @@
     .round-indicator strong {
       display: block;
       font-size: 17px;
+      letter-spacing: -0.3px;
     }
 
     .round-indicator span {
@@ -402,13 +457,13 @@
       color: var(--text-secondary);
     }
 
-    /* Match Card */
+    /* Court & Match Optik */
     .match-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: var(--border-radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
 
@@ -425,85 +480,106 @@
 
     .court-badge {
       background: #D4FF00;
-      color: #0A192F;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 4px 10px;
+      color: #071120;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 12px;
       border-radius: 999px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
 
-    .match-grid {
+    /* Padel Court Design im Match */
+    .match-court-container {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      background: var(--bg-court);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--border-radius-md);
+      padding: 12px;
+      position: relative;
+    }
+
+    /* Stilisierte Netzlinie in der Mitte */
+    .court-net-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(-50%);
+      pointer-events: none;
     }
 
     .team-box {
-      background: var(--bg-primary);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      min-height: 76px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      min-height: 72px;
+      padding: 6px;
+      z-index: 2;
     }
 
     .team-player {
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-bottom: 2px;
     }
 
     .score-trigger {
-      min-width: 74px;
-      min-height: 68px;
-      border-radius: 14px;
-      background: var(--bg-tertiary);
-      border: 2px solid var(--border);
+      min-width: 78px;
+      min-height: 70px;
+      border-radius: 12px;
+      background: rgba(7, 17, 32, 0.65);
+      border: 1.5px solid var(--border);
       color: var(--text-primary);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 6px 10px;
+      padding: 4px 8px;
       font-weight: 900;
-      font-size: 20px;
+      font-size: 19px;
+      z-index: 3;
+      backdrop-filter: blur(4px);
     }
 
     .score-trigger.has-score {
       border-color: #D4FF00;
-      background: rgba(212, 255, 0, 0.14);
+      background: rgba(212, 255, 0, 0.15);
+      color: #D4FF00;
     }
 
     body.light-mode .score-trigger.has-score {
-      background: #0A192F;
+      background: #0C1E36;
       color: #D4FF00;
     }
 
     .score-hint {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--text-secondary);
-      margin-top: 2px;
+      margin-top: 3px;
+      text-transform: uppercase;
     }
 
     body.light-mode .score-trigger.has-score .score-hint {
       color: #D4FF00;
     }
 
-    /* Resting Box */
+    /* Pausierende Box */
     .resting-box {
-      background: var(--bg-tertiary);
+      background: var(--bg-surface-elevated);
       border: 1px dashed var(--border);
-      border-radius: 14px;
+      border-radius: var(--border-radius-md);
       padding: 12px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -511,25 +587,26 @@
     }
 
     .rest-pill {
-      background: var(--bg-primary);
+      background: var(--bg-base);
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
     }
 
-    /* Timer Bar */
+    /* Timer */
     .timer-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      border-radius: var(--border-radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: var(--shadow);
     }
 
     .timer-display {
@@ -549,7 +626,7 @@
       50% { opacity: 0.4; }
     }
 
-    /* Standings Table */
+    /* Tabellen & Rangliste */
     .table-wrap {
       overflow-x: auto;
     }
@@ -562,15 +639,16 @@
 
     th {
       text-align: left;
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
       color: var(--text-secondary);
-      padding: 10px 6px;
+      padding: 12px 8px;
       border-bottom: 1px solid var(--border);
+      letter-spacing: 0.5px;
     }
 
     td {
-      padding: 12px 6px;
+      padding: 12px 8px;
       border-bottom: 1px solid var(--border);
       font-size: 14px;
       font-weight: 600;
@@ -589,47 +667,47 @@
       border-radius: 8px;
       font-weight: 900;
       font-size: 13px;
-      background: var(--bg-tertiary);
+      background: var(--bg-surface-elevated);
     }
 
-    .rank-1 { background: #D4FF00; color: #0A192F; }
-    .rank-2 { background: #CBD5E1; color: #0A192F; }
+    .rank-1 { background: #D4FF00; color: #071120; }
+    .rank-2 { background: #CBD5E1; color: #071120; }
     .rank-3 { background: #D97706; color: #FFFFFF; }
 
-    /* Podium */
+    /* Siegerpodest */
     .podium {
       display: grid;
       grid-template-columns: 1fr 1.15fr 1fr;
       align-items: end;
-      gap: 8px;
-      margin: 18px 0;
+      gap: 10px;
+      margin: 20px 0;
       text-align: center;
     }
 
     .podium-step {
-      border-radius: 14px 14px 8px 8px;
-      padding: 12px 6px;
+      border-radius: 16px 16px 10px 10px;
+      padding: 14px 8px;
       border: 1px solid var(--border);
-      background: var(--bg-primary);
+      background: var(--bg-base);
     }
 
     .podium-1 {
-      min-height: 145px;
+      min-height: 155px;
       border-color: #D4FF00;
-      background: linear-gradient(180deg, rgba(212,255,0,0.22) 0%, var(--bg-primary) 100%);
+      background: linear-gradient(180deg, rgba(212, 255, 0, 0.15) 0%, var(--bg-base) 100%);
     }
 
     .podium-2 {
-      min-height: 118px;
+      min-height: 125px;
     }
 
     .podium-3 {
-      min-height: 100px;
+      min-height: 105px;
     }
 
     .podium-medal {
-      font-size: 24px;
-      margin-bottom: 4px;
+      font-size: 26px;
+      margin-bottom: 6px;
     }
 
     .podium-name {
@@ -639,27 +717,28 @@
     }
 
     .podium-pts {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-secondary);
       margin-top: 4px;
       font-weight: 700;
     }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation mit iPhone Safe Areas */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 50;
-      background: var(--bg-secondary);
+      background: var(--bg-surface);
       border-top: 1px solid var(--border);
-      padding: 6px 8px calc(var(--safe-bottom) + 4px) 8px;
+      padding: 8px 12px calc(var(--safe-bottom) + 6px) 12px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      gap: 6px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
     }
 
     .nav-btn {
@@ -668,32 +747,37 @@
       border-radius: 12px;
       background: transparent;
       color: var(--text-secondary);
+      display: flex;
       flex-direction: column;
-      gap: 3px;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       font-size: 11px;
       font-weight: 700;
+      border: none;
     }
 
     .nav-btn.active {
-      color: #0A192F;
+      color: #071120;
       background: #D4FF00;
+      box-shadow: 0 3px 10px rgba(212, 255, 0, 0.15);
     }
 
     .nav-icon {
-      font-size: 20px;
-      line-height: 1;
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
     }
 
-    /* Modal / Bottom Sheet */
+    /* Modale / Bottom Sheets */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 0;
     }
 
     .modal-backdrop.open {
@@ -703,14 +787,14 @@
     .modal-sheet {
       width: 100%;
       max-width: 600px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
-      background: var(--bg-secondary);
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
+      background: var(--bg-surface);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
       border-top: 1px solid var(--border);
-      padding: 18px 16px calc(var(--safe-bottom) + 18px) 16px;
-      animation: slideUp 0.18s ease-out;
+      padding: 20px 18px calc(var(--safe-bottom) + 20px) 18px;
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes slideUp {
@@ -718,56 +802,56 @@
       to { transform: translateY(0); }
     }
 
-    /* Large Keypad Grid for Score Entry */
+    /* Score-Eingabe Zahlenfeld */
     .score-preview {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 10px;
-      background: var(--bg-primary);
+      background: var(--bg-base);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
+      border-radius: var(--border-radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
       text-align: center;
     }
 
     .score-big {
-      font-size: 36px;
+      font-size: 38px;
       font-weight: 900;
       color: #D4FF00;
       font-variant-numeric: tabular-nums;
     }
 
     body.light-mode .score-big {
-      color: #0A192F;
+      color: #0C1E36;
     }
 
     .keypad-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .key-btn {
-      min-height: 54px;
+      min-height: 52px;
       border-radius: 12px;
-      background: var(--bg-tertiary);
+      background: var(--bg-surface-elevated);
       color: var(--text-primary);
       border: 1px solid var(--border);
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       padding: 0;
     }
 
     .key-btn.active-val {
       background: #D4FF00;
-      color: #0A192F;
+      color: #071120;
       border-color: #D4FF00;
     }
 
-    /* Toast Notification */
+    /* Toast Meldung */
     .toast {
       position: fixed;
       top: calc(var(--safe-top) + 64px);
@@ -775,12 +859,12 @@
       transform: translateX(-50%);
       z-index: 200;
       background: #D4FF00;
-      color: #0A192F;
+      color: #071120;
       font-weight: 800;
       font-size: 14px;
-      padding: 10px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -807,34 +891,38 @@
 
     .badge-info {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      background: var(--bg-tertiary);
+      background: var(--bg-surface-elevated);
       color: var(--text-secondary);
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- App-Header -->
   <header class="app-header">
     <div class="brand">
-      <div class="brand-badge">P</div>
-      <div>
-        <div class="brand-title">Padel Planer</div>
+      <div class="brand-icon-wrapper">
+        <svg viewBox="0 0 24 24" class="nav-icon" style="fill:#071120; width:22px; height:22px;">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+        </svg>
+      </div>
+      <div class="brand-title-group">
+        <span class="brand-title">Padel Planer</span>
         <span class="brand-sub" id="header-subtitle">Turnier-Manager</span>
       </div>
     </div>
-    <div class="header-actions">
-      <button class="btn-icon" id="btn-theme" title="Design wechseln" aria-label="Heller/Dunkler Modus">☀️</button>
+    <div class="flex-gap">
+      <button class="btn-icon" id="btn-theme" aria-label="Design wechseln">☀️</button>
     </div>
   </header>
 
   <div id="toast" class="toast"></div>
 
-  <!-- Main Content -->
+  <!-- Hauptinhalt -->
   <main class="main-content">
 
     <!-- TAB 1: TURNIER -->
@@ -852,7 +940,7 @@
       <div class="card">
         <h2 class="section-title">Spieler hinzufügen</h2>
         <form id="form-add-player" class="flex-gap">
-          <input type="text" id="input-player-name" class="input" placeholder="Name eingeben (z. B. Max)" autocomplete="off" />
+          <input type="text" id="input-player-name" class="input" placeholder="Name (z. B. Christian)" autocomplete="off" />
           <button type="submit" class="btn-primary" style="width:auto; white-space:nowrap;">+ Hinzufügen</button>
         </form>
       </div>
@@ -861,12 +949,12 @@
         <div class="section-title">
           <span>Gespeicherte Spieler (<span id="players-count">0</span>)</span>
         </div>
-        <p class="muted" style="margin-top:0;">Tippe auf einen Namen zum Umbenennen oder Löschen.</p>
+        <p class="muted" style="margin-top:-6px; margin-bottom:12px;">Tippe auf einen Namen zum Bearbeiten oder Löschen.</p>
         <div id="players-list"></div>
       </div>
     </section>
 
-    <!-- TAB 4: VERLAUF & BACKUP -->
+    <!-- TAB 4: VERLAUF & DATEN -->
     <section id="tab-history" class="tab-view">
       <div class="card">
         <h2 class="section-title">Frühere Turniere</h2>
@@ -875,7 +963,7 @@
 
       <div class="card">
         <h2 class="section-title">Datensicherung</h2>
-        <p class="muted" style="margin-top:0;">Alle Spieler und Turniere als JSON-Datei sichern oder auf einem Gerät wiederherstellen.</p>
+        <p class="muted" style="margin-top:-6px; margin-bottom:14px;">Gesamten Spielstand sichern oder auf einem Gerät wiederherstellen.</p>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <button type="button" class="btn-secondary" id="btn-export-data">⬇️ Sichern</button>
           <button type="button" class="btn-secondary" id="btn-import-trigger">⬆️ Laden</button>
@@ -889,19 +977,27 @@
   <!-- Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Hauptnavigation">
     <button class="nav-btn active" data-tab="tournament">
-      <span class="nav-icon">🎾</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+      </svg>
       <span>Turnier</span>
     </button>
     <button class="nav-btn" data-tab="standings">
-      <span class="nav-icon">🏆</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v3c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 17.9v2H9v2h6v-2h-2v-2c2.1-.22 3.84-1.59 4.61-3.46C20.08 14.13 22 12.05 22 9.5V7c0-1.1-.9-2-2-2zm-12 5V7h2v3c0 .55-.45 1-1 1s-1-.45-1-1zm10 0c0 .55-.45 1-1 1s-1-.45-1-1V7h2v3z"/>
+      </svg>
       <span>Rangliste</span>
     </button>
     <button class="nav-btn" data-tab="players">
-      <span class="nav-icon">👥</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+      </svg>
       <span>Spieler</span>
     </button>
     <button class="nav-btn" data-tab="history">
-      <span class="nav-icon">📋</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+      </svg>
       <span>Verlauf</span>
     </button>
   </nav>
@@ -916,7 +1012,7 @@
       'use strict';
 
       /* =========================================================
-         1. PWA ICON & MANIFEST GENERATOR (iOS Home-Bildschirm)
+         1. PWA GENERATOR (iOS App-Symbol & Manifest)
       ========================================================= */
       function setupPwaAssets() {
         try {
@@ -925,25 +1021,25 @@
           canvas.height = 512;
           const ctx = canvas.getContext('2d');
 
-          // Dunkelblauer Hintergrund
-          ctx.fillStyle = '#0A192F';
+          // Dunkelblau
+          ctx.fillStyle = '#071120';
           ctx.fillRect(0, 0, 512, 512);
 
-          // Neongelber Padel-Ball
+          // Padelball
           ctx.fillStyle = '#D4FF00';
           ctx.beginPath();
-          ctx.arc(256, 256, 165, 0, Math.PI * 2);
+          ctx.arc(256, 256, 150, 0, Math.PI * 2);
           ctx.fill();
 
-          // Ballnaht
-          ctx.strokeStyle = '#0A192F';
-          ctx.lineWidth = 22;
+          // Nähte
+          ctx.strokeStyle = '#071120';
+          ctx.lineWidth = 18;
           ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.arc(110, 256, 130, -0.75, 0.75);
+          ctx.arc(115, 256, 120, -0.75, 0.75);
           ctx.stroke();
           ctx.beginPath();
-          ctx.arc(402, 256, 130, Math.PI - 0.75, Math.PI + 0.75);
+          ctx.arc(397, 256, 120, Math.PI - 0.75, Math.PI + 0.75);
           ctx.stroke();
 
           const iconDataUrl = canvas.toDataURL('image/png');
@@ -956,8 +1052,8 @@
             start_url: './',
             display: 'standalone',
             orientation: 'portrait',
-            background_color: '#0A192F',
-            theme_color: '#0A192F',
+            background_color: '#071120',
+            theme_color: '#071120',
             icons: [
               { src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
             ]
@@ -965,9 +1061,7 @@
           const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
           const manifestEl = document.getElementById('pwa-manifest');
           if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
-        } catch (e) {
-          // Fallback auf SVG-Icon im Head
-        }
+        } catch (e) {}
 
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.register('./sw.js').catch(function () {});
@@ -975,26 +1069,26 @@
       }
 
       /* =========================================================
-         2. STATE & STORAGE (Sofortiges Speichern in localStorage)
+         2. STATE & STORAGE (localStorage)
       ========================================================= */
-      const STORAGE_KEY = 'padel_planer_state_v1';
+      const STORAGE_KEY = 'padel_planer_state_v2';
 
       const defaultState = {
         theme: 'dark',
-        players: [], // { id, name }
+        players: [],
         activeTournament: null,
-        history: [], // Abgeschlossene Turniere
+        history: [],
         draft: {
           name: '',
           date: new Date().toISOString().slice(0, 10),
-          mode: 'americano', // 'americano' | 'mexicano' | 'team_americano'
+          mode: 'americano',
           courts: 2,
           pointsPerMatch: 24,
           customPoints: '',
-          rounds: 7,
+          rounds: 5,
           roundsManuallySet: false,
           selectedPlayerIds: [],
-          fixedTeams: [] // Array von [id1, id2] für Team-Americano
+          fixedTeams: []
         }
       };
 
@@ -1002,7 +1096,6 @@
       let viewingRoundIndex = 0;
       let viewingHistoryId = null;
 
-      // Timer-Status
       let timerState = {
         durationSec: 12 * 60,
         remainingSec: 12 * 60,
@@ -1129,9 +1222,8 @@
       }
 
       /* =========================================================
-         4. TURNIER-ALGORITHMEN (AMERICANO, MEXICANO, TEAM)
+         4. TURNIER-ALGORITHMEN
       ========================================================= */
-
       function suggestRounds(mode, playerCount, courts) {
         if (playerCount < 4) return 5;
         const effectiveCourts = Math.min(courts, Math.floor(playerCount / 4));
@@ -1140,34 +1232,27 @@
           const teams = Math.floor(playerCount / 2);
           return Math.max(3, teams - 1);
         }
-        // Sinnvoller Vorschlag: jeder spielt ca. 5-7 Matches, angepasst an Pausenquote
         const slotsPerRound = effectiveCourts * 4;
         const factor = playerCount / slotsPerRound;
         return Math.min(20, Math.max(4, Math.round((playerCount - 1) * factor * 0.75)));
       }
 
-      // Hilfsfunktion: Wählt faire pausierende Spieler aus
-      // Verhindert doppelte Pausen hintereinander, wann immer mathematisch möglich
       function selectRestingPlayers(activePlayers, neededRestingCount, statsMap) {
         if (neededRestingCount <= 0) return [];
         const sorted = activePlayers.slice().sort((a, b) => {
           const sa = statsMap[a.id];
           const sb = statsMap[b.id];
-          // 1. Wer letzte Runde pausiert hat, soll möglichst NICHT nochmal pausieren
           if (sa.restedLastRound !== sb.restedLastRound) {
             return sa.restedLastRound ? 1 : -1;
           }
-          // 2. Wer bisher am wenigsten pausiert hat, pausiert zuerst
           if (sa.rests !== sb.rests) {
             return sa.rests - sb.rests;
           }
-          // 3. Zufällige Tie-Break-Variation
           return Math.random() - 0.5;
         });
         return sorted.slice(0, neededRestingCount);
       }
 
-      // Berechnet Partner- und Gegner-Historie aus bisherigen Runden
       function buildInteractionStats(tournament, upToRoundIdx) {
         const stats = {};
         tournament.participants.forEach(p => {
@@ -1216,7 +1301,6 @@
         return stats;
       }
 
-      // Americano Paarungs-Optimierer für eine Runde
       function generateAmericanoRound(tournament, roundIndex) {
         const activePlayers = tournament.participants.filter(p => p.active !== false);
         const usableCourts = Math.min(tournament.courts, Math.floor(activePlayers.length / 4));
@@ -1229,7 +1313,6 @@
         const restingSet = new Set(restingIds);
         const playingPool = activePlayers.filter(p => !restingSet.has(p.id));
 
-        // Monte-Carlo-Optimierung über 280 zufällige Permutationen zur Minimierung von Wiederholungen
         let bestMatches = null;
         let bestCost = Infinity;
 
@@ -1250,7 +1333,6 @@
             const p3 = shuffled[c * 4 + 2].id;
             const p4 = shuffled[c * 4 + 3].id;
 
-            // Partner-Wiederholungen stark gewichten (Faktor 10), Gegner-Wiederholungen leicht (Faktor 1)
             const partnerRepeats = (stats[p1].partners[p2] || 0) + (stats[p3].partners[p4] || 0);
             const oppRepeats =
               (stats[p1].opponents[p3] || 0) +
@@ -1283,7 +1365,6 @@
         };
       }
 
-      // Mexicano Runde erzeugen (Runde 1 gelost, danach 1+4 vs 2+3, 5+8 vs 6+7 ...)
       function generateMexicanoRound(tournament, roundIndex) {
         const activePlayers = tournament.participants.filter(p => p.active !== false);
         const usableCourts = Math.min(tournament.courts, Math.floor(activePlayers.length / 4));
@@ -1297,13 +1378,11 @@
         let playingPool = activePlayers.filter(p => !restingSet.has(p.id));
 
         if (roundIndex === 0) {
-          // Runde 1: Auslosung
           for (let i = playingPool.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [playingPool[i], playingPool[j]] = [playingPool[j], playingPool[i]];
           }
         } else {
-          // Nach aktueller Rangliste sortieren
           const standings = calculateStandings(tournament);
           const rankOrder = {};
           standings.forEach((row, idx) => { rankOrder[row.id] = idx; });
@@ -1313,16 +1392,16 @@
         const matches = [];
         for (let c = 0; c < usableCourts; c++) {
           const base = c * 4;
-          const p1 = playingPool[base].id;     // Platz 1 (bzw. 5, 9...)
-          const p2 = playingPool[base + 1].id; // Platz 2 (bzw. 6, 10...)
-          const p3 = playingPool[base + 2].id; // Platz 3 (bzw. 7, 11...)
-          const p4 = playingPool[base + 3].id; // Platz 4 (bzw. 8, 12...)
+          const p1 = playingPool[base].id;
+          const p2 = playingPool[base + 1].id;
+          const p3 = playingPool[base + 2].id;
+          const p4 = playingPool[base + 3].id;
 
           matches.push({
             id: uid(),
             court: c + 1,
-            teamA: [p1, p4], // 1 + 4
-            teamB: [p2, p3], // 2 + 3
+            teamA: [p1, p4],
+            teamB: [p2, p3],
             scoreA: null,
             scoreB: null
           });
@@ -1335,14 +1414,12 @@
         };
       }
 
-      // Team-Americano Runde erzeugen (feste 2er-Teams)
       function generateTeamAmericanoRound(tournament, roundIndex) {
         const activeTeams = (tournament.teams || []).filter(t => t.active !== false);
         const usableCourts = Math.min(tournament.courts, Math.floor(activeTeams.length / 2));
         const playingTeamsCount = usableCourts * 2;
         const restingTeamsCount = activeTeams.length - playingTeamsCount;
 
-        // Team-Pausen und bisherige Team-Gegner ermitteln
         const teamStats = {};
         activeTeams.forEach(t => {
           teamStats[t.id] = { rests: 0, restedLastRound: false, opponents: {} };
@@ -1382,7 +1459,6 @@
         const restingPlayerIds = [];
         restingTeams.forEach(t => restingPlayerIds.push(t.players[0], t.players[1]));
 
-        // Beste Paarung zwischen den spielenden Teams suchen
         let bestMatches = null;
         let bestCost = Infinity;
 
@@ -1435,7 +1511,7 @@
       }
 
       /* =========================================================
-         5. RANGLISTEN-BERECHNUNG & SORTIERUNG
+         5. RANGLISTEN-BERECHNUNG
       ========================================================= */
       function calculateStandings(tournament) {
         if (!tournament) return [];
@@ -1483,7 +1559,6 @@
           return sortStandingRows(Object.values(map));
         }
 
-        // Einzelspieler-Wertung (Americano & Mexicano)
         const map = {};
         tournament.participants.forEach(p => {
           map[p.id] = {
@@ -1538,15 +1613,11 @@
         const unequalGames = playedCounts.length > 1 && new Set(playedCounts).size > 1;
 
         rows.sort((a, b) => {
-          // Bei ungleicher Spielanzahl zuerst nach Schnitt pro Spiel sortieren (wie gefordert)
           if (unequalGames && Math.abs(b.avg - a.avg) > 0.0001) {
             return b.avg - a.avg;
           }
-          // 1. Gesamtpunkte
           if (b.pointsFor !== a.pointsFor) return b.pointsFor - a.pointsFor;
-          // 2. Siege
           if (b.wins !== a.wins) return b.wins - a.wins;
-          // 3. Punktdifferenz
           if (b.diff !== a.diff) return b.diff - a.diff;
           return a.name.localeCompare(b.name, 'de');
         });
@@ -1565,7 +1636,7 @@
       }
 
       /* =========================================================
-         6. RENDERING: TAB 1 - TURNIER (SETUP ODER AKTIV)
+         6. RENDERING: TAB 1 - TURNIER
       ========================================================= */
       function renderTournamentView() {
         const container = document.getElementById('tournament-container');
@@ -1591,10 +1662,16 @@
         const totalRoundsScored = t.rounds.filter(r => r.matches.every(m => m.scoreA !== null && m.scoreB !== null)).length;
 
         let html = `
+          <!-- Hero Banner -->
+          <div class="hero-banner">
+            <h1 class="hero-banner-title">${escapeHtml(t.name)}</h1>
+            <span class="hero-banner-subtitle">${modeLabel} • Runde ${round.roundNumber} von ${t.plannedRounds}</span>
+          </div>
+
           <!-- Rundentimer -->
           <div class="timer-card">
             <div>
-              <div style="font-size:11px; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">Rundentimer</div>
+              <div style="font-size:11px; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px;">Rundentimer</div>
               <div id="timer-display-text" class="timer-display ${timerState.alarming ? 'alarm' : ''}">${formatTime(timerState.remainingSec)}</div>
             </div>
             <div class="flex-gap">
@@ -1617,7 +1694,7 @@
           </div>
         `;
 
-        // Spiele der aktuellen Runde
+        // Match-Karten
         round.matches.forEach(m => {
           const hasScore = m.scoreA !== null && m.scoreB !== null;
           const pA1 = getPlayerName(t, m.teamA[0]);
@@ -1629,16 +1706,17 @@
             <div class="match-card ${hasScore ? 'completed' : ''}">
               <div class="court-header">
                 <span class="court-badge">Platz ${m.court}</span>
-                <span class="muted" style="font-size:12px;">${hasScore ? '✓ Gespeichert' : 'Tippen zum Eintragen'}</span>
+                <span class="muted" style="font-size:12px; font-weight:700;">${hasScore ? '✓ Ergebnis' : 'Tippen zum Eintragen'}</span>
               </div>
-              <div class="match-grid">
+              <div class="match-court-container">
+                <div class="court-net-line"></div>
                 <div class="team-box">
                   <div class="team-player">${escapeHtml(pA1)}</div>
                   <div class="team-player">${escapeHtml(pA2)}</div>
                 </div>
                 <button type="button" class="score-trigger ${hasScore ? 'has-score' : ''}" data-match-id="${m.id}">
                   <span>${hasScore ? `${m.scoreA} : ${m.scoreB}` : '– : –'}</span>
-                  <span class="score-hint">${hasScore ? 'Ändern' : 'Punkte'}</span>
+                  <span class="score-hint">${hasScore ? 'Ändern' : 'Score'}</span>
                 </button>
                 <div class="team-box" style="text-align:right;">
                   <div class="team-player">${escapeHtml(pB1)}</div>
@@ -1653,45 +1731,44 @@
         if (round.resting && round.resting.length > 0) {
           html += `
             <div class="resting-box">
-              <strong style="font-size:13px;">⏸ Pause:</strong>
+              <strong style="font-size:12px; text-transform:uppercase; color:var(--text-secondary); letter-spacing:0.5px; margin-right:4px;">Pause:</strong>
               ${round.resting.map(pid => `<span class="rest-pill">${escapeHtml(getPlayerName(t, pid))}</span>`).join('')}
             </div>
           `;
         }
 
-        // Nächste Runde (speziell für Mexicano oder wenn Rundenanzahl erweitert wird)
         const isLastGeneratedRound = viewingRoundIndex === t.rounds.length - 1;
         if (t.mode === 'mexicano' && isLastGeneratedRound && t.rounds.length < t.plannedRounds) {
           html += `
             <div class="card" style="text-align:center;">
-              <p class="muted" style="margin-top:0;">Mexicano berechnet die nächste Runde automatisch nach der aktuellen Rangliste (1+4 vs. 2+3).</p>
-              <button type="button" class="btn-primary" id="btn-generate-next-mexicano" ${!allMatchesInRoundScored ? 'disabled style="opacity:0.45;"' : ''}>
-                ${allMatchesInRoundScored ? `Runde ${t.rounds.length + 1} aus Rangliste erstellen ➔` : 'Erst alle Ergebnisse dieser Runde eintragen'}
+              <p class="muted" style="margin-top:0;">Mexicano berechnet die nächste Runde nach aktueller Rangliste (1+4 vs. 2+3).</p>
+              <button type="button" class="btn-primary" id="btn-generate-next-mexicano" ${!allMatchesInRoundScored ? 'disabled style="opacity:0.5;"' : ''}>
+                ${allMatchesInRoundScored ? `Runde ${t.rounds.length + 1} erstellen ➔` : 'Erst Ergebnisse eintragen'}
               </button>
             </div>
           `;
         } else if (isLastGeneratedRound && allMatchesInRoundScored && t.rounds.length >= t.plannedRounds) {
           html += `
-            <div class="card" style="text-align:center; border-color:#D4FF00;">
-              <strong style="display:block; font-size:17px; margin-bottom:6px;">🎉 Alle ${t.plannedRounds} Runden abgeschlossen!</strong>
-              <p class="muted" style="margin-top:0;">Du kannst das Turnier jetzt abschließen oder eine weitere Zusatzrunde anhängen.</p>
+            <div class="card" style="text-align:center; border-color:#D4FF00; background:rgba(212, 255, 0, 0.05);">
+              <strong style="display:block; font-size:17px; margin-bottom:6px; color:#D4FF00;">🎉 Turnier abgeschlossen!</strong>
+              <p class="muted" style="margin-top:0;">Alle geplanten Runden wurden gespielt.</p>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                 <button type="button" class="btn-secondary" id="btn-add-extra-round">+ Zusatzrunde</button>
-                <button type="button" class="btn-primary" id="btn-finish-tournament">🏆 Abschließen</button>
+                <button type="button" class="btn-primary" id="btn-finish-tournament">🏆 Beenden & Podest</button>
               </div>
             </div>
           `;
         }
 
-        // Turnier-Verwaltung (Spieler nachmelden/abmelden, Zusatzrunde, Abschließen/Abbrechen)
+        // Turnier-Optionen
         html += `
           <div class="card">
-            <h3 class="section-title" style="font-size:16px;">Turnier-Optionen</h3>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+            <h3 class="section-title" style="font-size:15px; text-transform:uppercase; letter-spacing:0.5px;">Turnier-Optionen</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
               <button type="button" class="btn-secondary btn-sm" id="btn-manage-roster">👥 Spieler +/-</button>
               <button type="button" class="btn-secondary btn-sm" id="btn-add-extra-round-2">+ Extra-Runde</button>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
               <button type="button" class="btn-danger btn-sm" id="btn-cancel-tournament">✕ Abbrechen</button>
               <button type="button" class="btn-primary btn-sm" id="btn-finish-tournament-2">🏆 Beenden</button>
             </div>
@@ -1700,7 +1777,7 @@
 
         container.innerHTML = html;
 
-        // Event Listeners binden
+        // Event-Bindings
         document.getElementById('btn-timer-toggle').onclick = toggleTimer;
         document.getElementById('btn-timer-reset').onclick = resetTimer;
         document.getElementById('btn-timer-config').onclick = openTimerModal;
@@ -1736,7 +1813,6 @@
         }
 
         const addExtraFn = () => {
-          // Bei Mexicano nur wenn letzte Runde fertig ist
           const lastR = t.rounds[t.rounds.length - 1];
           const lastDone = lastR.matches.every(m => m.scoreA !== null && m.scoreB !== null);
           if (t.mode === 'mexicano' && !lastDone) {
@@ -1768,7 +1844,7 @@
           openConfirmModal(
             'Turnier abbrechen?',
             'Das laufende Turnier wird verworfen und nicht im Verlauf gespeichert.',
-            'Ja, verwerfen',
+            'Ja, abbrechen',
             () => {
               state.activeTournament = null;
               saveState();
@@ -1780,11 +1856,10 @@
       }
 
       /* =========================================================
-         7. NEUES TURNIER SETUP FORMULAR
+         7. SETUP-FORMULAR FÜR NEUE TURNIERE
       ========================================================= */
       function renderSetupForm(container) {
         const d = state.draft;
-        // Bereinige nicht mehr existierende Spieler-IDs
         const validIds = new Set(state.players.map(p => p.id));
         d.selectedPlayerIds = d.selectedPlayerIds.filter(id => validIds.has(id));
 
@@ -1793,16 +1868,21 @@
           d.rounds = suggestRounds(d.mode, count, d.courts);
         }
 
-        // Feste Teams für Team-Americano synchron halten
         syncDraftTeams();
 
         let html = `
+          <!-- Hero Banner -->
+          <div class="hero-banner">
+            <h1 class="hero-banner-title">Padel Planer</h1>
+            <span class="hero-banner-subtitle">Turnierorganisation leicht gemacht</span>
+          </div>
+
           <div class="card">
-            <h2 class="section-title">Neues Turnier starten</h2>
+            <h2 class="section-title">Neues Turnier planen</h2>
 
             <div class="form-group">
               <label class="label" for="draft-name">Turniername</label>
-              <input type="text" id="draft-name" class="input" placeholder="z. B. Freitagabend Padel" value="${escapeHtml(d.name)}" />
+              <input type="text" id="draft-name" class="input" placeholder="z. B. Winter-Cup Hallen" value="${escapeHtml(d.name)}" />
             </div>
 
             <div class="form-group">
@@ -1817,10 +1897,10 @@
                 <button type="button" class="chip-btn ${d.mode === 'mexicano' ? 'selected' : ''}" data-mode="mexicano">Mexicano</button>
                 <button type="button" class="chip-btn ${d.mode === 'team_americano' ? 'selected' : ''}" data-mode="team_americano">Team-Amer.</button>
               </div>
-              <p class="muted" style="font-size:12px; margin:6px 0 0 0;">
-                ${d.mode === 'americano' ? 'Wechselnde Partner & Gegner – maximale Durchmischung.' :
-                  d.mode === 'mexicano' ? 'Runde 1 gelost, danach spielt 1+4 gegen 2+3 nach Rangliste.' :
-                  'Feste 2er-Teams spielen gegeneinander. Teamwertung.'}
+              <p class="muted" style="font-size:12px; margin-top:6px; margin-bottom:0;">
+                ${d.mode === 'americano' ? 'Partner & Gegner wechseln jede Runde – maximale Abwechslung.' :
+                  d.mode === 'mexicano' ? 'Runde 1 gelost, danach 1+4 gegen 2+3 nach Rangliste.' :
+                  'Feste Zweierteams spielen gegeneinander. Teamwertung.'}
               </p>
             </div>
 
@@ -1843,7 +1923,7 @@
               </div>
               ${d.customPoints ? `
                 <div style="margin-top:8px;">
-                  <input type="number" id="input-custom-pts" class="input" min="4" max="99" placeholder="Eigene Punktzahl (z. B. 18)" value="${d.pointsPerMatch}" />
+                  <input type="number" id="input-custom-pts" class="input" min="4" max="99" placeholder="Punkte (z. B. 18)" value="${d.pointsPerMatch}" />
                 </div>
               ` : ''}
             </div>
@@ -1867,7 +1947,7 @@
               <button type="button" class="btn-secondary btn-sm" id="btn-quick-add-player">+ Neu</button>
             </div>
             ${state.players.length === 0 ? `
-              <p class="muted">Noch keine Spieler angelegt. Tippe auf <strong>+ Neu</strong> oder wechsle unten zu <strong>Spieler</strong>.</p>
+              <p class="muted">Noch keine Spieler angelegt. Tippe auf <strong>+ Neu</strong>.</p>
             ` : `
               <div class="player-select-grid">
                 ${state.players.map(p => {
@@ -1884,7 +1964,6 @@
           </div>
         `;
 
-        // Feste Teams Zuweisung bei Team-Americano
         if (d.mode === 'team_americano' && count >= 4) {
           html += `
             <div class="card">
@@ -1892,7 +1971,7 @@
                 <span>Feste 2er-Teams</span>
                 <button type="button" class="btn-secondary btn-sm" id="btn-shuffle-teams">🎲 Mischen</button>
               </div>
-              ${count % 2 !== 0 ? `<p style="color:var(--danger); font-size:13px; font-weight:700;">Für Team-Americano wird eine gerade Spieleranzahl benötigt (aktuell ${count}).</p>` : ''}
+              ${count % 2 !== 0 ? `<p style="color:var(--danger); font-size:13px; font-weight:700;">Gerade Spieleranzahl benötigt (aktuell ${count}).</p>` : ''}
               <div id="fixed-teams-list">
                 ${d.fixedTeams.map((pair, idx) => {
                   const p1 = state.players.find(x => x.id === pair[0]);
@@ -1913,14 +1992,14 @@
         }
 
         html += `
-          <button type="button" class="btn-primary" id="btn-start-tournament" style="font-size:17px; min-height:54px;">
+          <button type="button" class="btn-primary" id="btn-start-tournament" style="font-size:16px; min-height:52px;">
             🎾 Turnier starten (${count} Spieler)
           </button>
         `;
 
         container.innerHTML = html;
 
-        // Bindings Setup Form
+        // Setup Bindings
         document.getElementById('draft-name').oninput = e => {
           d.name = e.target.value;
           saveState();
@@ -1967,7 +2046,7 @@
         if (customPtsInput) {
           customPtsInput.oninput = e => {
             const val = parseInt(e.target.value, 10);
-            if (val >= 2 && val <= 999) {
+            if (val >= 2 && val <= 99) {
               d.pointsPerMatch = val;
               saveState();
             }
@@ -1983,19 +2062,11 @@
           }
         };
         document.getElementById('btn-rounds-plus').onclick = () => {
-          if (d.rounds < 50) {
+          if (d.rounds < 40) {
             d.rounds++;
             d.roundsManuallySet = true;
             saveState();
             renderTournamentView();
-          }
-        };
-        document.getElementById('input-rounds').onchange = e => {
-          const val = parseInt(e.target.value, 10);
-          if (val >= 1 && val <= 50) {
-            d.rounds = val;
-            d.roundsManuallySet = true;
-            saveState();
           }
         };
 
@@ -2050,7 +2121,6 @@
       function syncDraftTeams() {
         const d = state.draft;
         const selectedSet = new Set(d.selectedPlayerIds);
-        // Bestehende Paare behalten, falls beide noch gewählt sind
         const validPairs = [];
         const used = new Set();
 
@@ -2076,20 +2146,12 @@
           showToast('Bitte mindestens 4 Spieler auswählen');
           return;
         }
-        if (count > 24) {
-          showToast('Maximal 24 Spieler erlaubt');
-          return;
-        }
         if (d.mode === 'team_americano' && count % 2 !== 0) {
-          showToast('Team-Americano braucht eine gerade Spielerzahl');
-          return;
-        }
-        const pts = parseInt(d.pointsPerMatch, 10);
-        if (!pts || pts < 2) {
-          showToast('Bitte gültige Punktzahl eingeben');
+          showToast('Team-Americano benötigt gerade Spielerzahl');
           return;
         }
 
+        const pts = parseInt(d.pointsPerMatch, 10);
         const participants = d.selectedPlayerIds.map(pid => {
           const p = state.players.find(x => x.id === pid);
           return { id: p.id, name: p.name, active: true };
@@ -2099,7 +2161,7 @@
           ? d.fixedTeams.map(pair => ({ id: uid(), players: [pair[0], pair[1]], active: true }))
           : [];
 
-        const tName = d.name.trim() || ('Padel Turnier ' + d.date.split('-').reverse().join('.'));
+        const tName = d.name.trim() || ('Turnier ' + d.date.split('-').reverse().join('.'));
 
         const tournament = {
           id: uid(),
@@ -2115,8 +2177,6 @@
           createdAt: new Date().toISOString()
         };
 
-        // Bei Mexicano wird Runde 1 sofort erzeugt, weitere Runden nach Ergebniseingabe.
-        // Bei Americano und Team-Americano werden alle geplanten Runden direkt im Voraus berechnet.
         if (tournament.mode === 'mexicano') {
           tournament.rounds.push(generateRound(tournament, 0));
         } else {
@@ -2134,7 +2194,7 @@
       }
 
       /* =========================================================
-         8. MODALS: PUNKTEEINGABE, SPIELER +/- , TIMER, ABSCHLUSS
+         8. MODALS & SCORE-EINGABE
       ========================================================= */
       function openModal(html) {
         const backdrop = document.getElementById('modal-backdrop');
@@ -2173,24 +2233,24 @@
 
           openModal(`
             <div class="flex-between" style="margin-bottom:12px;">
-              <strong style="font-size:18px;">Platz ${match.court} • Ergebnis</strong>
+              <strong style="font-size:17px;">Platz ${match.court} • Score</strong>
               <button type="button" class="btn-icon" id="modal-close-x">✕</button>
             </div>
-            <p class="muted" style="margin-top:0; font-size:13px;">Tippe die Punkte von Team 1 an – Team 2 wird automatisch berechnet (Summe: ${maxPts}).</p>
+            <p class="muted" style="margin-top:0; font-size:12px;">Punkte für Team 1 wählen – Team 2 berechnet sich automatisch (Summe: ${maxPts}).</p>
 
             <div class="score-preview">
               <div>
-                <div style="font-size:13px; font-weight:700; margin-bottom:4px;">${escapeHtml(teamANames)}</div>
+                <div style="font-size:13px; font-weight:700; margin-bottom:4px; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(teamANames)}</div>
                 <div class="score-big">${currentA}</div>
               </div>
               <div style="font-size:24px; font-weight:900; color:var(--text-secondary);">:</div>
               <div>
-                <div style="font-size:13px; font-weight:700; margin-bottom:4px;">${escapeHtml(teamBNames)}</div>
+                <div style="font-size:13px; font-weight:700; margin-bottom:4px; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(teamBNames)}</div>
                 <div class="score-big">${currentB}</div>
               </div>
             </div>
 
-            <div class="keypad-grid" style="${maxPts > 25 ? 'max-height:240px; overflow-y:auto;' : ''}">
+            <div class="keypad-grid" style="${maxPts > 25 ? 'max-height:220px; overflow-y:auto;' : ''}">
               ${buttonsHtml}
             </div>
 
@@ -2230,8 +2290,6 @@
         renderKeypad();
       }
 
-      // Spieler während des laufenden Turniers hinzufügen oder abmelden
-      // Gespielte / angefangene Runden bleiben unverändert!
       function openManageRosterModal() {
         const t = state.activeTournament;
         if (!t) return;
@@ -2240,27 +2298,25 @@
         const availableToAdd = state.players.filter(p => !existingIds.has(p.id));
 
         let html = `
-          <div class="flex-between" style="margin-bottom:10px;">
-            <strong style="font-size:18px;">Spieler im Turnier</strong>
+          <div class="flex-between" style="margin-bottom:12px;">
+            <strong style="font-size:17px;">Spieler im Turnier</strong>
             <button type="button" class="btn-icon" id="modal-close-x">✕</button>
           </div>
-          <p class="muted" style="margin-top:0; font-size:13px;">
-            Bereits gespielte Runden bleiben unverändert. Zukünftige ungespielte Runden werden automatisch neu geplant.
-          </p>
+          <p class="muted" style="margin-top:0; font-size:12px;">Gespielte Runden bleiben unverändert. Ungespielte Runden werden neu berechnet.</p>
 
-          <div class="label">Aktuelle Teilnehmer</div>
-          <div style="margin-bottom:14px;">
+          <div class="label">Teilnehmer</div>
+          <div style="margin-bottom:14px; max-height:200px; overflow-y:auto;">
             ${t.participants.map(p => {
               const isActive = p.active !== false;
               return `
                 <div class="flex-between" style="padding:8px 0; border-bottom:1px solid var(--border);">
                   <div>
-                    <strong style="${!isActive ? 'text-decoration:line-through; opacity:0.6;' : ''}">${escapeHtml(p.name)}</strong>
-                    <span class="badge-info" style="margin-left:6px;">${isActive ? 'Aktiv' : 'Abgemeldet'}</span>
+                    <strong style="${!isActive ? 'text-decoration:line-through; opacity:0.5;' : ''}">${escapeHtml(p.name)}</strong>
+                    <span class="badge-info" style="margin-left:6px;">${isActive ? 'Aktiv' : 'Pause'}</span>
                   </div>
                   ${t.mode !== 'team_americano' ? `
                     <button type="button" class="btn-sm ${isActive ? 'btn-danger' : 'btn-secondary'}" data-toggle-participant="${p.id}">
-                      ${isActive ? 'Abmelden' : 'Reaktivieren'}
+                      ${isActive ? 'Abmelden' : 'Aktivieren'}
                     </button>
                   ` : ''}
                 </div>
@@ -2277,25 +2333,22 @@
               <button type="submit" class="btn-primary" style="width:auto;">+ Rein</button>
             </form>
             ${availableToAdd.length > 0 ? `
-              <div class="player-select-grid">
+              <div class="player-select-grid" style="max-height:120px; overflow-y:auto;">
                 ${availableToAdd.map(p => `
                   <button type="button" class="btn-secondary btn-sm" data-add-existing="${p.id}">+ ${escapeHtml(p.name)}</button>
                 `).join('')}
               </div>
             ` : ''}
           `;
-        } else {
-          html += `<p class="muted" style="font-size:13px;">Hinweis: Im Team-Americano sind Teams fest verknüpft.</p>`;
         }
 
         openModal(html);
         document.getElementById('modal-close-x').onclick = closeModal;
 
-        // Hilfsfunktion: Regeneriert nur Runden, in denen noch KEIN Ergebnis eingetragen wurde
         function regenerateFutureUnplayedRounds() {
           const activeCount = t.participants.filter(p => p.active !== false).length;
           if (activeCount < 4) {
-            showToast('Achtung: Weniger als 4 aktive Spieler!');
+            showToast('Mindestens 4 aktive Spieler erforderlich');
             return;
           }
           for (let r = 0; r < t.rounds.length; r++) {
@@ -2332,10 +2385,6 @@
             const pid = btn.getAttribute('data-add-existing');
             const p = state.players.find(x => x.id === pid);
             if (!p) return;
-            if (t.participants.length >= 24) {
-              showToast('Maximal 24 Spieler');
-              return;
-            }
             t.participants.push({ id: p.id, name: p.name, active: true });
             regenerateFutureUnplayedRounds();
             saveState();
@@ -2353,12 +2402,12 @@
             const name = inp.value.trim();
             if (!name) return;
             if (state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-              showToast('Name existiert bereits in der Liste');
+              showToast('Name existiert bereits');
               return;
             }
-            const newPlayer = { id: uid(), name };
-            state.players.push(newPlayer);
-            t.participants.push({ id: newPlayer.id, name: newPlayer.name, active: true });
+            const np = { id: uid(), name };
+            state.players.push(np);
+            t.participants.push({ id: np.id, name: np.name, active: true });
             regenerateFutureUnplayedRounds();
             saveState();
             openManageRosterModal();
@@ -2371,10 +2420,10 @@
       function openTimerModal() {
         openModal(`
           <div class="flex-between" style="margin-bottom:12px;">
-            <strong style="font-size:18px;">Rundentimer einstellen</strong>
+            <strong style="font-size:17px;">Rundentimer</strong>
             <button type="button" class="btn-icon" id="modal-close-x">✕</button>
           </div>
-          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;">
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
             ${[8, 10, 12, 15, 18, 20].map(m => `
               <button type="button" class="btn-secondary" data-timer-min="${m}">${m} Min.</button>
             `).join('')}
@@ -2389,12 +2438,12 @@
       function openQuickAddPlayerModal() {
         openModal(`
           <div class="flex-between" style="margin-bottom:12px;">
-            <strong style="font-size:18px;">Neuen Spieler anlegen</strong>
+            <strong style="font-size:17px;">Neuer Spieler</strong>
             <button type="button" class="btn-icon" id="modal-close-x">✕</button>
           </div>
           <form id="modal-quick-player-form">
             <input type="text" id="modal-player-input" class="input" placeholder="Spielername" style="margin-bottom:12px;" autofocus />
-            <button type="submit" class="btn-primary">Speichern & auswählen</button>
+            <button type="submit" class="btn-primary">Hinzufügen</button>
           </form>
         `);
         document.getElementById('modal-close-x').onclick = closeModal;
@@ -2403,7 +2452,7 @@
           const name = document.getElementById('modal-player-input').value.trim();
           if (!name) return;
           if (state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-            showToast('Diesen Namen gibt es schon!');
+            showToast('Name existiert bereits');
             return;
           }
           const np = { id: uid(), name };
@@ -2426,11 +2475,11 @@
 
         openModal(`
           <div class="flex-between" style="margin-bottom:12px;">
-            <strong style="font-size:18px;">Team ${teamIdx + 1} anpassen</strong>
+            <strong style="font-size:17px;">Team ${teamIdx + 1} anpassen</strong>
             <button type="button" class="btn-icon" id="modal-close-x">✕</button>
           </div>
-          <p class="muted" style="margin-top:0;">Wähle den zweiten Spieler für Team ${teamIdx + 1}:</p>
-          <div style="display:grid; gap:8px;">
+          <p class="muted" style="margin-top:0;">Neuen Partner für Team ${teamIdx + 1} wählen:</p>
+          <div style="display:grid; gap:8px; max-height:200px; overflow-y:auto;">
             ${d.selectedPlayerIds.filter(id => id !== currentPair[0]).map(pid => {
               const pl = state.players.find(x => x.id === pid);
               return `<button type="button" class="btn-secondary" data-pick-partner="${pid}">${escapeHtml(pl ? pl.name : '')}</button>`;
@@ -2442,7 +2491,6 @@
           btn.onclick = () => {
             const newPartnerId = btn.getAttribute('data-pick-partner');
             const oldPartnerId = currentPair[1];
-            // Partner im anderen Team tauschen
             for (let i = 0; i < d.fixedTeams.length; i++) {
               if (i === teamIdx) continue;
               if (d.fixedTeams[i][0] === newPartnerId) d.fixedTeams[i][0] = oldPartnerId;
@@ -2460,7 +2508,7 @@
         const t = state.activeTournament;
         if (!t) return;
         openConfirmModal(
-          'Turnier abschließen?',
+          'Turnier beenden?',
           'Das Turnier wird beendet, im Verlauf gespeichert und das Siegerpodest angezeigt.',
           '🏆 Turnier abschließen',
           () => {
@@ -2470,15 +2518,15 @@
             viewingHistoryId = t.id;
             saveState();
             switchTab('history');
-            showToast('Turnier im Verlauf gespeichert!');
+            showToast('Turnier beendet!');
           }
         );
       }
 
       function openConfirmModal(title, message, confirmLabel, onConfirm) {
         openModal(`
-          <strong style="display:block; font-size:19px; margin-bottom:8px;">${escapeHtml(title)}</strong>
-          <p class="muted" style="margin-top:0; margin-bottom:18px;">${escapeHtml(message)}</p>
+          <strong style="display:block; font-size:18px; margin-bottom:8px;">${escapeHtml(title)}</strong>
+          <p class="muted" style="margin-top:0; margin-bottom:16px;">${escapeHtml(message)}</p>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <button type="button" class="btn-secondary" id="confirm-no">Abbrechen</button>
             <button type="button" class="btn-primary" id="confirm-yes">${escapeHtml(confirmLabel)}</button>
@@ -2492,7 +2540,7 @@
       }
 
       /* =========================================================
-         9. RENDERING: TAB 2 - LIVE RANGLISTE
+         9. RENDERING: TAB 2 - RANGLISTE
       ========================================================= */
       function renderStandingsView() {
         const container = document.getElementById('standings-container');
@@ -2502,8 +2550,8 @@
           container.innerHTML = `
             <div class="card" style="text-align:center; padding:28px 16px;">
               <div style="font-size:36px; margin-bottom:8px;">🏆</div>
-              <strong>Kein aktives Turnier</strong>
-              <p class="muted">Starte zuerst ein Turnier im Tab <strong>Turnier</strong> oder schau dir abgeschlossene Ergebnisse im <strong>Verlauf</strong> an.</p>
+              <strong>Kein laufendes Turnier</strong>
+              <p class="muted">Starte ein Turnier im Tab <strong>Turnier</strong> oder schau dir Ergebnisse im <strong>Verlauf</strong> an.</p>
             </div>
           `;
           return;
@@ -2518,7 +2566,7 @@
               <span>Live-Rangliste</span>
               <button type="button" class="btn-secondary btn-sm" id="btn-share-live">📤 Teilen</button>
             </div>
-            ${unequal ? `<p class="muted" style="font-size:12px; margin-top:0;">Ungleiche Spielanzahl – Sortierung nach Schnitt pro Spiel (Ø).</p>` : ''}
+            ${unequal ? `<p class="muted" style="font-size:12px; margin-top:-6px; margin-bottom:10px;">Ungleiche Spiele – Sortierung nach Schnitt pro Spiel (Ø).</p>` : ''}
             ${buildStandingsTableHtml(rows, unequal)}
           </div>
         `;
@@ -2565,7 +2613,7 @@
       }
 
       /* =========================================================
-         10. RENDERING: TAB 3 - SPIELERVERWALTUNG
+         10. RENDERING: TAB 3 - SPIELER
       ========================================================= */
       function renderPlayersView() {
         document.getElementById('players-count').textContent = state.players.length;
@@ -2579,9 +2627,9 @@
         const sorted = state.players.slice().sort((a, b) => a.name.localeCompare(b.name, 'de'));
         list.innerHTML = sorted.map(p => `
           <div class="flex-between" style="padding:10px 0; border-bottom:1px solid var(--border);">
-            <strong style="font-size:16px;">${escapeHtml(p.name)}</strong>
+            <strong style="font-size:15px;">${escapeHtml(p.name)}</strong>
             <div class="flex-gap">
-              <button type="button" class="btn-secondary btn-sm" data-rename-player="${p.id}">✏️ Umbenennen</button>
+              <button type="button" class="btn-secondary btn-sm" data-rename-player="${p.id}">✏️</button>
               <button type="button" class="btn-danger btn-sm" data-delete-player="${p.id}">🗑️</button>
             </div>
           </div>
@@ -2594,7 +2642,7 @@
             if (!player) return;
             openModal(`
               <div class="flex-between" style="margin-bottom:12px;">
-                <strong style="font-size:18px;">Spieler umbenennen</strong>
+                <strong style="font-size:17px;">Spieler umbenennen</strong>
                 <button type="button" class="btn-icon" id="modal-close-x">✕</button>
               </div>
               <form id="form-rename-player">
@@ -2608,11 +2656,10 @@
               const newName = document.getElementById('input-rename-val').value.trim();
               if (!newName) return;
               if (state.players.some(x => x.id !== pid && x.name.toLowerCase() === newName.toLowerCase())) {
-                showToast('Name bereits vergeben!');
+                showToast('Name bereits vergeben');
                 return;
               }
               player.name = newName;
-              // Auch im aktiven Turnier aktualisieren, falls vorhanden
               if (state.activeTournament) {
                 const tp = state.activeTournament.participants.find(x => x.id === pid);
                 if (tp) tp.name = newName;
@@ -2632,7 +2679,7 @@
             if (!player) return;
             openConfirmModal(
               'Spieler löschen?',
-              `Möchtest du "${player.name}" dauerhaft aus deiner Spielerliste entfernen?`,
+              `Möchtest du "${player.name}" löschen?`,
               'Löschen',
               () => {
                 state.players = state.players.filter(x => x.id !== pid);
@@ -2653,7 +2700,7 @@
         if (!name) return;
 
         if (state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-          showToast('Dieser Spieler existiert bereits!');
+          showToast('Dieser Spieler existiert bereits');
           return;
         }
 
@@ -2661,21 +2708,20 @@
         input.value = '';
         saveState();
         renderAll();
-        showToast(`${name} gespeichert`);
+        showToast(`${name} hinzugefügt`);
       };
 
       /* =========================================================
-         11. RENDERING: TAB 4 - VERLAUF, SIEGERPODEST & BACKUP
+         11. RENDERING: TAB 4 - VERLAUF & SIEGERPODEST
       ========================================================= */
       function renderHistoryView() {
         const container = document.getElementById('history-list');
 
         if (state.history.length === 0) {
-          container.innerHTML = `<p class="muted" style="margin-bottom:0;">Noch keine abgeschlossenen Turniere vorhanden.</p>`;
+          container.innerHTML = `<p class="muted">Noch keine beendeten Turniere vorhanden.</p>`;
           return;
         }
 
-        // Detailansicht eines abgeschlossenen Turniers inkl. Siegerpodest
         if (viewingHistoryId) {
           const item = state.history.find(h => h.id === viewingHistoryId);
           if (item) {
@@ -2685,9 +2731,9 @@
             const third = rows[2];
 
             container.innerHTML = `
-              <button type="button" class="btn-secondary btn-sm" id="btn-back-history" style="margin-bottom:12px;">← Alle Turniere</button>
-              <div style="margin-bottom:8px;">
-                <strong style="font-size:19px; display:block;">${escapeHtml(item.name)}</strong>
+              <button type="button" class="btn-secondary btn-sm" id="btn-back-history" style="margin-bottom:14px;">← Verlauf</button>
+              <div style="margin-bottom:12px;">
+                <strong style="font-size:20px; display:block;">${escapeHtml(item.name)}</strong>
                 <span class="muted">${item.date.split('-').reverse().join('.')} • ${item.rounds.length} Runden</span>
               </div>
 
@@ -2712,8 +2758,8 @@
 
               ${buildStandingsTableHtml(rows, rows._unequalGames)}
 
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
-                <button type="button" class="btn-primary" id="btn-share-history">📤 Ergebnisse teilen</button>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;">
+                <button type="button" class="btn-primary" id="btn-share-history">📤 Teilen</button>
                 <button type="button" class="btn-danger" id="btn-delete-history">🗑️ Löschen</button>
               </div>
             `;
@@ -2725,8 +2771,8 @@
             document.getElementById('btn-share-history').onclick = () => shareTournamentText(item, rows);
             document.getElementById('btn-delete-history').onclick = () => {
               openConfirmModal(
-                'Turnier aus Verlauf löschen?',
-                `Möchtest du "${item.name}" unwiderruflich löschen?`,
+                'Turnier löschen?',
+                `Möchtest du "${item.name}" endgültig löschen?`,
                 'Löschen',
                 () => {
                   state.history = state.history.filter(x => x.id !== item.id);
@@ -2743,15 +2789,14 @@
           }
         }
 
-        // Listenansicht
         container.innerHTML = state.history.map(item => {
           const rows = calculateStandings(item);
           const winner = rows[0] ? rows[0].name : '–';
           return `
             <div class="flex-between" style="padding:12px 0; border-bottom:1px solid var(--border);">
               <div style="flex:1; cursor:pointer;" data-open-history="${item.id}">
-                <strong style="display:block; font-size:16px;">${escapeHtml(item.name)}</strong>
-                <span class="muted" style="font-size:13px;">${item.date.split('-').reverse().join('.')} • 🥇 ${escapeHtml(winner)}</span>
+                <strong style="display:block; font-size:15px;">${escapeHtml(item.name)}</strong>
+                <span class="muted" style="font-size:12px;">${item.date.split('-').reverse().join('.')} • 🥇 ${escapeHtml(winner)}</span>
               </div>
               <button type="button" class="btn-secondary btn-sm" data-open-history="${item.id}">Ansehen</button>
             </div>
@@ -2767,7 +2812,7 @@
       }
 
       /* =========================================================
-         12. iPHONE TEILEN (WHATSAPP / NACHRICHTEN) & BACKUP
+         12. TEILEN & BACKUP
       ========================================================= */
       function shareTournamentText(tournament, rows) {
         const dateFormatted = tournament.date.split('-').reverse().join('.');
@@ -2780,18 +2825,14 @@
         text += `\nOrganisiert mit Padel Planer`;
 
         if (navigator.share) {
-          navigator.share({
-            title: tournament.name,
-            text: text
-          }).catch(() => {});
+          navigator.share({ title: tournament.name, text: text }).catch(() => {});
         } else if (navigator.clipboard) {
           navigator.clipboard.writeText(text).then(() => {
-            showToast('Ergebnisse in Zwischenablage kopiert!');
+            showToast('In Zwischenablage kopiert!');
           });
         }
       }
 
-      // Backup Export
       document.getElementById('btn-export-data').onclick = () => {
         const dataStr = JSON.stringify(state, null, 2);
         const blob = new Blob([dataStr], { type: 'application/json' });
@@ -2806,7 +2847,6 @@
         showToast('Backup-Datei erstellt');
       };
 
-      // Backup Import
       document.getElementById('btn-import-trigger').onclick = () => {
         document.getElementById('input-import-file').click();
       };
@@ -2819,11 +2859,11 @@
           try {
             const imported = JSON.parse(ev.target.result);
             if (!imported || !Array.isArray(imported.players) || !Array.isArray(imported.history)) {
-              throw new Error('Ungültiges Format');
+              throw new Error('Formatfehler');
             }
             openConfirmModal(
-              'Backup wiederherstellen?',
-              'Alle aktuellen Daten auf diesem Gerät werden durch die Sicherungsdatei ersetzt.',
+              'Daten wiederherstellen?',
+              'Alle aktuellen Daten werden durch diese Sicherung ersetzt.',
               'Wiederherstellen',
               () => {
                 state = Object.assign({}, JSON.parse(JSON.stringify(defaultState)), imported);
@@ -2834,7 +2874,7 @@
               }
             );
           } catch (err) {
-            showToast('Fehler: Ungültige Backup-Datei');
+            showToast('Fehler: Ungültige Datei');
           }
           e.target.value = '';
         };
@@ -2842,7 +2882,7 @@
       };
 
       /* =========================================================
-         13. NAVIGATION & DESIGN-MODUS (HELL / DUNKEL)
+         13. THEME & NAVIGATION
       ========================================================= */
       function applyTheme() {
         const btn = document.getElementById('btn-theme');
@@ -2873,7 +2913,7 @@
         renderAll();
       }
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
+      document.querySelectorAll('.nav-nav-btn, .nav-btn').forEach(btn => {
         btn.onclick = () => switchTab(btn.getAttribute('data-tab'));
       });
 
@@ -2884,7 +2924,6 @@
         renderHistoryView();
       }
 
-      // Initialisierung
       setupPwaAssets();
       applyTheme();
       renderAll();
