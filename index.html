@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Padel Planer" />
-  <meta name="theme-color" content="#050B16" />
+  <meta name="theme-color" content="#040B16" />
   <meta name="format-detection" content="telephone=no" />
 
   <link id="apple-touch-icon" rel="apple-touch-icon" href="padel%20Ball.jpeg" />
@@ -17,68 +17,70 @@
 
   <style>
     :root {
-      /* Apple iOS 26 Liquid Glass – Dark Theme */
-      --bg-deep: #050B16;
-      --orb-1: rgba(24, 96, 198, 0.42);
-      --orb-2: rgba(212, 255, 0, 0.14);
-      --orb-3: rgba(14, 165, 233, 0.25);
+      /* Deep Navy-to-Midnight & visionOS Liquid Glass Palette */
+      --bg-top: #0D2D5E;
+      --bg-mid: #071936;
+      --bg-bottom: #030914;
 
-      --glass-bg: rgba(22, 36, 62, 0.48);
-      --glass-bg-elevated: rgba(34, 54, 90, 0.58);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.06);
-      --glass-bar: rgba(15, 25, 45, 0.62);
-      --glass-sheet: rgba(16, 27, 48, 0.78);
+      --glass-card: rgba(16, 36, 70, 0.34);
+      --glass-elevated: rgba(34, 66, 118, 0.44);
+      --glass-subtle: rgba(255, 255, 255, 0.08);
+      --glass-dock: linear-gradient(180deg, rgba(46, 86, 152, 0.42) 0%, rgba(12, 24, 48, 0.62) 100%);
+      --glass-sheet: rgba(11, 24, 48, 0.76);
 
-      --glass-border: rgba(255, 255, 255, 0.18);
-      --glass-border-strong: rgba(255, 255, 255, 0.28);
-      --glass-specular: inset 0 1px 1px rgba(255, 255, 255, 0.34), inset 0 -1px 1px rgba(255, 255, 255, 0.06);
-      --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-border-bright: rgba(255, 255, 255, 0.45);
+      --glass-specular:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
+      --glass-blur: blur(32px) saturate(200%);
 
       --text-primary: #FFFFFF;
-      --text-secondary: rgba(235, 240, 250, 0.72);
-      --text-tertiary: rgba(235, 240, 250, 0.46);
-      --separator: rgba(255, 255, 255, 0.12);
+      --text-secondary: rgba(235, 244, 255, 0.78);
+      --text-tertiary: rgba(235, 244, 255, 0.50);
+      --separator: rgba(255, 255, 255, 0.14);
 
       --accent: #D4FF00;
-      --accent-ink: #050B16;
-      --accent-glow: 0 6px 20px rgba(212, 255, 0, 0.32);
+      --accent-ink: #040B16;
+      --accent-glow: 0 8px 24px rgba(212, 255, 0, 0.36);
 
-      --danger: #FF5A52;
-      --danger-glass: rgba(255, 69, 58, 0.2);
+      --danger: #FF5C54;
+      --danger-glass: rgba(255, 69, 58, 0.22);
 
       --safe-top: env(safe-area-inset-top, 16px);
       --safe-bottom: env(safe-area-inset-bottom, 16px);
     }
 
     body.light-mode {
-      /* Apple iOS 26 Liquid Glass – Light Theme */
-      --bg-deep: #E8F0FA;
-      --orb-1: rgba(56, 142, 255, 0.28);
-      --orb-2: rgba(212, 255, 0, 0.32);
-      --orb-3: rgba(125, 211, 252, 0.35);
+      --bg-top: #B8D4F6;
+      --bg-mid: #DCE8F8;
+      --bg-bottom: #EEF4FC;
 
-      --glass-bg: rgba(255, 255, 255, 0.58);
-      --glass-bg-elevated: rgba(255, 255, 255, 0.78);
-      --glass-bg-subtle: rgba(12, 28, 54, 0.05);
-      --glass-bar: rgba(255, 255, 255, 0.68);
-      --glass-sheet: rgba(248, 251, 255, 0.84);
+      --glass-card: rgba(255, 255, 255, 0.52);
+      --glass-elevated: rgba(255, 255, 255, 0.74);
+      --glass-subtle: rgba(10, 30, 66, 0.06);
+      --glass-dock: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(232, 242, 255, 0.68) 100%);
+      --glass-sheet: rgba(246, 250, 255, 0.84);
 
-      --glass-border: rgba(255, 255, 255, 0.75);
-      --glass-border-strong: rgba(12, 28, 54, 0.14);
-      --glass-specular: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(12, 28, 54, 0.05);
-      --glass-shadow: 0 12px 32px rgba(15, 35, 70, 0.12);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-border-bright: rgba(255, 255, 255, 1);
+      --glass-specular:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+        inset 0 -1px 1px rgba(10, 28, 60, 0.07);
+      --glass-shadow: 0 16px 38px rgba(15, 42, 86, 0.16);
 
-      --text-primary: #071122;
-      --text-secondary: rgba(15, 30, 56, 0.68);
-      --text-tertiary: rgba(15, 30, 56, 0.45);
-      --separator: rgba(15, 30, 56, 0.1);
+      --text-primary: #061022;
+      --text-secondary: rgba(12, 28, 56, 0.74);
+      --text-tertiary: rgba(12, 28, 56, 0.48);
+      --separator: rgba(12, 28, 56, 0.12);
 
       --accent: #D4FF00;
-      --accent-ink: #050B16;
-      --accent-glow: 0 6px 18px rgba(182, 224, 0, 0.42);
+      --accent-ink: #040B16;
+      --accent-glow: 0 8px 22px rgba(176, 218, 0, 0.45);
 
       --danger: #D92D20;
-      --danger-glass: rgba(239, 68, 68, 0.14);
+      --danger-glass: rgba(239, 68, 68, 0.16);
     }
 
     * {
@@ -97,7 +99,7 @@
       padding: 0;
       width: 100%;
       min-height: 100%;
-      background-color: var(--bg-deep);
+      background-color: var(--bg-bottom);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
       font-size: 16px;
@@ -106,49 +108,62 @@
       overscroll-behavior-y: none;
     }
 
-    /* Mehrschichtiger atmosphärischer Hintergrund für echte Liquid-Glass-Brechung */
-    .ambient-canvas {
+    /* Tiefblauer Gradient-Hintergrund mit feinen Sternen-Partikeln & Licht-Orbs wie im Reel */
+    .ambient-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: var(--bg-deep);
+      background: radial-gradient(ellipse 120% 65% at 50% 0%, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
     }
 
-    .ambient-orb {
+    .light-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(72px);
-      opacity: 0.95;
+      filter: blur(68px);
       transform: translateZ(0);
     }
 
-    .orb-top {
+    .orb-1 {
       width: 340px;
       height: 340px;
-      top: -90px;
+      top: -60px;
       left: -60px;
-      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(56, 139, 253, 0.45) 0%, transparent 70%);
     }
 
-    .orb-accent {
+    .orb-2 {
       width: 280px;
       height: 280px;
-      top: 190px;
-      right: -80px;
-      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+      top: 220px;
+      right: -70px;
+      background: radial-gradient(circle, rgba(212, 255, 0, 0.22) 0%, transparent 70%);
     }
 
-    .orb-bottom {
+    .orb-3 {
       width: 380px;
       height: 380px;
       bottom: -80px;
-      left: 10%;
-      background: radial-gradient(circle, var(--orb-3) 0%, transparent 72%);
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.42) 0%, transparent 72%);
     }
 
-    /* App Container */
+    /* Subtile Lichtpunkte (Stars) im Hintergrund wie im Screenshot */
+    .starfield {
+      position: absolute;
+      inset: 0;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(1.5px 1.5px at 18% 22%, rgba(255,255,255,0.85) 50%, transparent 100%),
+        radial-gradient(1px 1px at 74% 16%, rgba(255,255,255,0.7) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 84% 48%, rgba(255,255,255,0.75) 50%, transparent 100%),
+        radial-gradient(1px 1px at 26% 64%, rgba(255,255,255,0.6) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 66% 78%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 12% 85%, rgba(255,255,255,0.65) 50%, transparent 100%);
+    }
+
     .app-shell {
       position: relative;
       z-index: 1;
@@ -158,7 +173,7 @@
       margin: 0 auto;
     }
 
-    /* Schwebender iOS 26 Liquid Glass Header */
+    /* Schwebender Glas-Header */
     .glass-header-wrap {
       position: sticky;
       top: 0;
@@ -173,13 +188,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 10px 8px 12px;
+      padding: 8px 14px 8px 10px;
       border-radius: 999px;
-      background: var(--glass-bar);
-      border: 1px solid var(--glass-border);
+      background: var(--glass-dock);
+      border: 1px solid var(--glass-border-bright);
       box-shadow: var(--glass-specular), var(--glass-shadow);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
     }
 
     .brand-cluster {
@@ -194,10 +209,10 @@
       height: 36px;
       border-radius: 50%;
       overflow: hidden;
-      border: 1px solid var(--glass-border-strong);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
+      border: 1.5px solid var(--glass-border-bright);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.6), 0 4px 12px rgba(0,0,0,0.28);
       flex-shrink: 0;
-      background: #0B162C;
+      background: #08152C;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -226,7 +241,7 @@
 
     .brand-sub {
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-secondary);
       display: block;
       white-space: nowrap;
@@ -234,29 +249,26 @@
       text-overflow: ellipsis;
     }
 
-    .glass-circle-btn {
-      width: 44px;
-      height: 44px;
+    .status-pill-badge {
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--glass-bg-subtle);
+      background: var(--glass-subtle);
       border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-specular);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.3px;
       flex-shrink: 0;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease;
     }
 
-    .glass-circle-btn:active {
-      transform: scale(0.94);
+    body.light-mode .status-pill-badge {
+      color: #061022;
+      background: rgba(212, 255, 0, 0.55);
     }
 
-    /* Main Content mit großzügigem Abstand über Floating Tab Bar */
+    /* Main Scroll Area */
     .main-scroll {
-      padding: 6px 14px calc(88px + var(--safe-bottom) + 28px) 14px;
+      padding: 6px 14px calc(108px + var(--safe-bottom) + 28px) 14px;
     }
 
     .tab-view {
@@ -265,22 +277,22 @@
 
     .tab-view.active {
       display: block;
-      animation: glassFade 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: glassAppear 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes glassFade {
-      from { opacity: 0; transform: translateY(6px) scale(0.99); }
+    @keyframes glassAppear {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Liquid Glass Karten & Sektionen */
+    /* Liquid Glass Cards & Sections */
     .section-cap {
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.45px;
       text-transform: uppercase;
       color: var(--text-secondary);
-      margin: 18px 12px 7px 12px;
+      margin: 18px 12px 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -291,12 +303,12 @@
     }
 
     .glass-card {
-      background: var(--glass-bg);
+      background: var(--glass-card);
       border: 1px solid var(--glass-border);
-      border-radius: 24px;
+      border-radius: 26px;
       box-shadow: var(--glass-specular), var(--glass-shadow);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       overflow: hidden;
       margin-bottom: 14px;
     }
@@ -325,19 +337,19 @@
       margin: -4px 14px 14px 14px;
     }
 
-    /* Hero Banner Karte mit 'padel halle.jpeg' + SVG-Court-Fallback */
+    /* Hero Banner */
     .hero-glass-card {
       position: relative;
-      height: 132px;
-      border-radius: 24px;
+      height: 136px;
+      border-radius: 26px;
       overflow: hidden;
       margin-bottom: 14px;
-      border: 1px solid var(--glass-border-strong);
+      border: 1px solid var(--glass-border-bright);
       box-shadow: var(--glass-specular), var(--glass-shadow);
-      background-color: #0D2240;
+      background-color: #0B203E;
       background-image:
         url('padel%20halle.jpeg'),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 320'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B2342'/%3E%3Cstop offset='100%25' stop-color='%23163E6E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='320' fill='url(%23g)'/%3E%3Cg stroke='rgba(255,255,255,0.22)' stroke-width='3' fill='none'%3E%3Cpolygon points='110,45 690,45 755,275 45,275'/%3E%3Cline x1='400' y1='45' x2='400' y2='275'/%3E%3Cline x1='78' y1='152' x2='722' y2='152' stroke='%23D4FF00' stroke-opacity='0.5' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 320'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230C2A52'/%3E%3Cstop offset='50%25' stop-color='%2314457A'/%3E%3Cstop offset='100%25' stop-color='%23091B36'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='320' fill='url(%23g)'/%3E%3Cg stroke='rgba(255,255,255,0.28)' stroke-width='3' fill='none'%3E%3Cpolygon points='110,45 690,45 755,275 45,275'/%3E%3Cline x1='400' y1='45' x2='400' y2='275'/%3E%3Cline x1='78' y1='152' x2='722' y2='152' stroke='%23D4FF00' stroke-opacity='0.65' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E");
       background-size: cover;
       background-position: center;
       display: flex;
@@ -346,8 +358,11 @@
 
     .hero-glass-overlay {
       width: 100%;
-      padding: 14px 16px;
-      background: linear-gradient(180deg, rgba(5, 11, 22, 0.05) 0%, rgba(5, 11, 22, 0.84) 100%);
+      padding: 12px 16px;
+      background: linear-gradient(180deg, rgba(4, 10, 24, 0.05) 0%, rgba(4, 10, 24, 0.74) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -360,17 +375,17 @@
       color: #FFFFFF;
       letter-spacing: -0.4px;
       margin: 0;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
     .hero-meta {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: #D4FF00;
       margin-top: 2px;
     }
 
-    /* Liquid Glass Kapsel-Buttons (min. 46px Touch Target) */
+    /* Buttons */
     button {
       font-family: inherit;
       cursor: pointer;
@@ -382,20 +397,20 @@
     }
 
     button:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .btn-liquid-primary {
       min-height: 50px;
       padding: 12px 22px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #E2FF4D 0%, #D4FF00 100%);
+      background: linear-gradient(180deg, rgba(232, 255, 92, 0.96) 0%, rgba(212, 255, 0, 0.92) 100%);
       color: var(--accent-ink);
       font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.2px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.8), var(--accent-glow);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.9), var(--accent-glow);
       width: 100%;
     }
 
@@ -403,12 +418,14 @@
       min-height: 46px;
       padding: 10px 16px;
       border-radius: 999px;
-      background: var(--glass-bg-elevated);
+      background: var(--glass-elevated);
       color: var(--text-primary);
       font-size: 14px;
       font-weight: 600;
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--glass-border-bright);
       box-shadow: var(--glass-specular);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
 
     .btn-liquid-danger {
@@ -419,15 +436,17 @@
       color: var(--danger);
       font-size: 14px;
       font-weight: 600;
-      border: 1px solid rgba(255, 90, 82, 0.32);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 92, 84, 0.42);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
 
     .btn-pill-sm {
       min-height: 44px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: var(--glass-bg-elevated);
+      background: var(--glass-elevated);
       color: var(--text-primary);
       font-size: 13px;
       font-weight: 600;
@@ -435,36 +454,31 @@
       box-shadow: var(--glass-specular);
     }
 
-    /* Liquid Glass Segmented Controls */
-    .glass-seg-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 4px;
+    .glass-circle-btn {
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
-      background: var(--glass-bg-subtle);
+      background: var(--glass-elevated);
       border: 1px solid var(--glass-border);
-      gap: 4px;
+      box-shadow: var(--glass-specular);
+      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 700;
+      padding: 0;
     }
 
-    .glass-seg-6 {
+    /* Segmented Controls */
+    .glass-seg-3, .glass-seg-6, .glass-seg-5 {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
       padding: 4px;
       border-radius: 999px;
-      background: var(--glass-bg-subtle);
+      background: var(--glass-subtle);
       border: 1px solid var(--glass-border);
-      gap: 3px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
     }
-
-    .glass-seg-5 {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 4px;
-      border-radius: 999px;
-      background: var(--glass-bg-subtle);
-      border: 1px solid var(--glass-border);
-      gap: 3px;
-    }
+    .glass-seg-3 { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .glass-seg-6 { grid-template-columns: repeat(6, 1fr); gap: 3px; }
+    .glass-seg-5 { grid-template-columns: repeat(5, 1fr); gap: 3px; }
 
     .seg-pill {
       min-height: 42px;
@@ -478,21 +492,21 @@
     }
 
     .seg-pill.active {
-      background: var(--accent);
+      background: linear-gradient(180deg, rgba(232, 255, 92, 0.96) 0%, rgba(212, 255, 0, 0.92) 100%);
       color: var(--accent-ink);
       font-weight: 700;
-      border-color: rgba(255, 255, 255, 0.6);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75), 0 4px 12px rgba(212, 255, 0, 0.28);
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), 0 4px 14px rgba(212, 255, 0, 0.32);
     }
 
-    /* Glass Inputs */
+    /* Inputs */
     .glass-input {
       width: 100%;
       min-height: 46px;
       padding: 10px 16px;
       border-radius: 999px;
       border: 1px solid var(--glass-border);
-      background: var(--glass-bg-subtle);
+      background: var(--glass-subtle);
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
       color: var(--text-primary);
       font-size: 16px;
@@ -536,25 +550,25 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 8px rgba(212, 255, 0, 0.35);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.8), 0 3px 10px rgba(212, 255, 0, 0.35);
       flex-shrink: 0;
     }
 
     .glass-check.off {
-      background: var(--glass-bg-subtle);
-      border: 1px solid var(--glass-border-strong);
+      background: var(--glass-subtle);
+      border: 1px solid var(--glass-border-bright);
       box-shadow: none;
       color: transparent;
     }
 
-    /* Match Karten im Liquid Glass Stil */
+    /* Match Karten */
     .match-glass-card {
-      background: var(--glass-bg);
+      background: var(--glass-card);
       border: 1px solid var(--glass-border);
-      border-radius: 22px;
+      border-radius: 24px;
       box-shadow: var(--glass-specular), var(--glass-shadow);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       margin-bottom: 12px;
       overflow: hidden;
     }
@@ -571,10 +585,11 @@
     }
 
     .court-pill {
-      padding: 3px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
-      background: var(--glass-bg-elevated);
-      border: 1px solid var(--glass-border);
+      background: var(--glass-elevated);
+      border: 1px solid var(--glass-border-bright);
+      box-shadow: var(--glass-specular);
       color: var(--text-primary);
       font-size: 11px;
       font-weight: 700;
@@ -588,9 +603,7 @@
       padding: 14px 16px;
     }
 
-    .team-col {
-      min-width: 0;
-    }
+    .team-col { min-width: 0; }
 
     .player-line {
       font-size: 15px;
@@ -606,8 +619,8 @@
       min-height: 56px;
       padding: 6px 12px;
       border-radius: 18px;
-      background: var(--glass-bg-elevated);
-      border: 1px solid var(--glass-border-strong);
+      background: var(--glass-elevated);
+      border: 1px solid var(--glass-border-bright);
       box-shadow: var(--glass-specular);
       color: var(--text-primary);
       display: flex;
@@ -618,49 +631,22 @@
     }
 
     .score-capsule.scored {
-      background: linear-gradient(180deg, #E2FF4D 0%, #D4FF00 100%);
+      background: linear-gradient(180deg, rgba(232, 255, 92, 0.96) 0%, rgba(212, 255, 0, 0.92) 100%);
       color: var(--accent-ink);
-      border-color: rgba(255, 255, 255, 0.75);
-      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), var(--accent-glow);
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.9), var(--accent-glow);
     }
 
-    .score-val {
-      font-size: 19px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .score-lbl {
-      font-size: 10px;
-      font-weight: 700;
-      opacity: 0.78;
-      margin-top: 2px;
-      text-transform: uppercase;
-    }
+    .score-val { font-size: 19px; font-weight: 800; line-height: 1.1; }
+    .score-lbl { font-size: 10px; font-weight: 700; opacity: 0.78; margin-top: 2px; text-transform: uppercase; }
 
     /* Timer */
-    .timer-digits {
-      font-size: 28px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.6px;
-    }
-
-    .timer-digits.alarm {
-      color: var(--danger);
-    }
+    .timer-digits { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.6px; }
+    .timer-digits.alarm { color: var(--danger); }
 
     /* Rangliste */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-variant-numeric: tabular-nums;
-    }
-
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     th {
       text-align: left;
       font-size: 11px;
@@ -670,16 +656,8 @@
       padding: 12px 10px;
       border-bottom: 1px solid var(--separator);
     }
-
-    td {
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--separator);
-      font-size: 15px;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
+    td { padding: 12px 10px; border-bottom: 1px solid var(--separator); font-size: 15px; }
+    tr:last-child td { border-bottom: none; }
 
     .rank-pill {
       display: inline-flex;
@@ -690,18 +668,18 @@
       border-radius: 50%;
       font-size: 13px;
       font-weight: 800;
-      background: var(--glass-bg-elevated);
+      background: var(--glass-elevated);
       border: 1px solid var(--glass-border);
     }
 
     .rank-pill.top1 {
       background: var(--accent);
       color: var(--accent-ink);
-      border-color: rgba(255,255,255,0.7);
+      border-color: rgba(255,255,255,0.8);
       box-shadow: 0 2px 10px rgba(212, 255, 0, 0.35);
     }
 
-    /* Siegerpodest */
+    /* Podest */
     .podium-row {
       display: grid;
       grid-template-columns: 1fr 1.14fr 1fr;
@@ -712,9 +690,9 @@
     }
 
     .podium-card {
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 12px 6px;
-      background: var(--glass-bg-subtle);
+      background: var(--glass-subtle);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-specular);
     }
@@ -722,77 +700,215 @@
     .podium-card.gold {
       padding-top: 18px;
       padding-bottom: 16px;
-      background: rgba(212, 255, 0, 0.14);
-      border-color: rgba(212, 255, 0, 0.55);
+      background: rgba(212, 255, 0, 0.16);
+      border-color: rgba(212, 255, 0, 0.6);
     }
 
-    /* Schwebende iOS 26 Floating Glass Tab Bar */
-    .floating-tab-dock {
+    /* =====================================================================
+       GLASSMORPHISM SLIDER DOCK (EXAKT NACH REEL-VORLAGE)
+       - Schwebende Glas-Kapsel mit feiner Lichtbrechung
+       - Runde Glas-Icons + vertikaler Glas-Trenner + Quick-Action-Button
+       - Leuchtender Indikator-Punkt am aktiven Symbol
+       - Finger-Slide-Vergrößerung (1.22x) + schwebende Dark-Glass Tooltip-Pille
+    ===================================================================== */
+    .slider-dock-wrap {
       position: fixed;
-      bottom: calc(var(--safe-bottom) + 8px);
+      bottom: calc(var(--safe-bottom) + 10px);
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 412px;
-      z-index: 50;
-      padding: 6px;
-      border-radius: 999px;
-      background: var(--glass-bar);
-      border: 1px solid var(--glass-border-strong);
-      box-shadow: var(--glass-specular), 0 16px 40px rgba(0, 0, 0, 0.48);
-      backdrop-filter: blur(32px) saturate(190%);
-      -webkit-backdrop-filter: blur(32px) saturate(190%);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-    }
-
-    .float-tab {
-      min-height: 52px;
-      border-radius: 999px;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-secondary);
+      z-index: 60;
+      display: flex;
       flex-direction: column;
-      gap: 2px;
-      font-size: 10px;
-      font-weight: 600;
-      padding: 4px 2px;
+      align-items: center;
+      touch-action: none;
     }
 
-    .float-tab.active {
-      background: linear-gradient(180deg, rgba(226, 255, 77, 0.96) 0%, rgba(212, 255, 0, 0.92) 100%);
-      color: var(--accent-ink);
+    /* Schwebende Tooltip-Pille ("Turnier", "Rangliste", "Measure"-Stil) */
+    .dock-tooltip {
+      position: absolute;
+      top: -46px;
+      left: 0;
+      transform: translateX(-50%) translateY(6px) scale(0.92);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(8, 16, 32, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), 0 8px 20px rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      color: #FFFFFF;
+      font-size: 12px;
       font-weight: 700;
-      border-color: rgba(255, 255, 255, 0.75);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 4px 14px rgba(212, 255, 0, 0.35);
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), left 0.12s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .float-tab svg {
-      width: 22px;
-      height: 22px;
+    .dock-tooltip.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .glass-slider-dock {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--glass-dock);
+      border: 1px solid var(--glass-border-bright);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -1.5px 2px rgba(0, 0, 0, 0.28),
+        0 20px 46px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(34px) saturate(210%);
+      -webkit-backdrop-filter: blur(34px) saturate(210%);
+    }
+
+    .dock-item {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38), 0 4px 12px rgba(0, 0, 0, 0.22);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transform-origin: center bottom;
+      transition:
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+    }
+
+    body.light-mode .dock-item {
+      background: rgba(255, 255, 255, 0.65);
+      border-color: rgba(255, 255, 255, 0.95);
+      color: #061022;
+    }
+
+    /* Aktiver Tab: leuchtender weiß/neongelber Kreis wie das Home-Icon im Reel */
+    .dock-item.active {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEFF99 100%);
+      color: #040B16;
+      border-color: #FFFFFF;
+      box-shadow:
+        inset 0 1.5px 1px #FFFFFF,
+        0 0 20px rgba(212, 255, 0, 0.45),
+        0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Hover / Finger-Slide-Vergrößerung (1.22x) */
+    .dock-item.sliding {
+      transform: translateY(-6px) scale(1.22);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 255, 92, 0.95) 100%);
+      color: #040B16;
+      border-color: #FFFFFF;
+      z-index: 3;
+      box-shadow:
+        inset 0 1.5px 1px #FFFFFF,
+        0 10px 24px rgba(212, 255, 0, 0.45);
+    }
+
+    .dock-item.neighbor {
+      transform: translateY(-2px) scale(1.08);
+    }
+
+    .dock-item svg {
+      width: 21px;
+      height: 21px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
     }
 
-    /* Liquid Glass Bottom Sheet Modal */
+    /* Leuchtender Indikator-Punkt unter dem aktiven Symbol wie im Screenshot */
+    .dock-dot {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 8px #FFFFFF, 0 0 12px var(--accent);
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+    }
+
+    body.light-mode .dock-dot {
+      background: #061022;
+      box-shadow: 0 0 6px rgba(6, 16, 34, 0.5);
+    }
+
+    .dock-item.active .dock-dot {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Vertikaler Glas-Trenner vor dem Quick-Action-Button (wie im Reel vor dem Profil-Badge) */
+    .dock-divider {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+      margin: 0 1px;
+      flex-shrink: 0;
+    }
+
+    body.light-mode .dock-divider {
+      background: linear-gradient(180deg, transparent 0%, rgba(12, 28, 56, 0.22) 50%, transparent 100%);
+    }
+
+    /* Quick-Action Theme Button rechts im Dock mit kleinem Status-Punkt (wie "SI" Badge unten im Reel) */
+    .dock-action-btn {
+      background: linear-gradient(180deg, rgba(232, 255, 92, 0.92) 0%, rgba(212, 255, 0, 0.85) 100%);
+      color: #040B16;
+      border-color: rgba(255, 255, 255, 0.85);
+      font-size: 16px;
+    }
+
+    .action-status-dot {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #22C55E;
+      border: 2px solid #071936;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+      pointer-events: none;
+    }
+
+    /* Bottom Sheet Modal */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(3, 7, 16, 0.58);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(3, 7, 16, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: flex-end;
       justify-content: center;
       padding: 0 8px calc(var(--safe-bottom) + 8px) 8px;
     }
 
-    .sheet-backdrop.open {
-      display: flex;
-    }
+    .sheet-backdrop.open { display: flex; }
 
     .glass-sheet {
       width: 100%;
@@ -800,11 +916,11 @@
       max-height: 88vh;
       overflow-y: auto;
       background: var(--glass-sheet);
-      border: 1px solid var(--glass-border-strong);
-      border-radius: 30px;
-      box-shadow: var(--glass-specular), 0 20px 50px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(34px) saturate(190%);
-      -webkit-backdrop-filter: blur(34px) saturate(190%);
+      border: 1px solid var(--glass-border-bright);
+      border-radius: 32px;
+      box-shadow: var(--glass-specular), 0 22px 54px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(42px) saturate(220%);
+      -webkit-backdrop-filter: blur(42px) saturate(220%);
       padding: 10px 16px 18px 16px;
       animation: sheetPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -818,7 +934,7 @@
       width: 38px;
       height: 5px;
       border-radius: 999px;
-      background: var(--glass-border-strong);
+      background: var(--glass-border-bright);
       margin: 0 auto 12px auto;
     }
 
@@ -832,7 +948,7 @@
     .num-key {
       min-height: 48px;
       border-radius: 14px;
-      background: var(--glass-bg-elevated);
+      background: var(--glass-elevated);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-specular);
       color: var(--text-primary);
@@ -845,26 +961,26 @@
     .num-key.picked {
       background: var(--accent);
       color: var(--accent-ink);
-      border-color: rgba(255, 255, 255, 0.75);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.8), var(--accent-glow);
+      border-color: rgba(255, 255, 255, 0.8);
+      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.85), var(--accent-glow);
     }
 
-    /* Schwebende Glass-Toast */
+    /* Toast */
     .glass-toast {
       position: fixed;
-      top: calc(var(--safe-top) + 66px);
+      top: calc(var(--safe-top) + 64px);
       left: 50%;
       transform: translateX(-50%);
       z-index: 200;
-      background: var(--glass-bar);
-      color: var(--text-primary);
-      border: 1px solid var(--glass-border-strong);
-      box-shadow: var(--glass-specular), 0 10px 26px rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      background: rgba(8, 16, 32, 0.82);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: inset 0 1px 0.5px rgba(255,255,255,0.35), 0 12px 28px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
       font-size: 13px;
       font-weight: 700;
-      padding: 9px 18px;
+      padding: 8px 18px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
@@ -872,34 +988,23 @@
       white-space: nowrap;
     }
 
-    .glass-toast.show {
-      opacity: 1;
-    }
+    .glass-toast.show { opacity: 1; }
 
-    .flex-between {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .flex-gap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .flex-gap { display: flex; align-items: center; gap: 8px; }
   </style>
 </head>
 <body>
-  <!-- Mehrschichtiger Hintergrund für Lichtbrechung -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-orb orb-top"></div>
-    <div class="ambient-orb orb-accent"></div>
-    <div class="ambient-orb orb-bottom"></div>
+  <!-- Tiefblauer Gradient-Hintergrund mit Licht-Orbs & feinen Sternpunkten -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="starfield"></div>
+    <div class="light-orb orb-1"></div>
+    <div class="light-orb orb-2"></div>
+    <div class="light-orb orb-3"></div>
   </div>
 
   <div class="app-shell">
-    <!-- Schwebender Liquid Glass Header -->
+    <!-- Schwebender Glas-Header -->
     <div class="glass-header-wrap">
       <header class="glass-header">
         <div class="brand-cluster">
@@ -907,7 +1012,7 @@
             <img src="padel%20Ball.jpeg" alt="Padel Planer" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <svg viewBox="0 0 64 64" width="24" height="24" style="display:none;">
               <circle cx="32" cy="32" r="26" fill="#D4FF00"/>
-              <path d="M14 16c9 8 9 24 0 32M50 16c-9 8-9 24 0 32" stroke="#050B16" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M14 16c9 8 9 24 0 32M50 16c-9 8-9 24 0 32" stroke="#040B16" stroke-width="3.5" fill="none" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="brand-text">
@@ -915,25 +1020,22 @@
             <span class="brand-sub" id="header-subtitle">Neues Turnier</span>
           </div>
         </div>
-        <button type="button" class="glass-circle-btn" id="btn-theme" aria-label="Design wechseln">☀️</button>
+        <span class="status-pill-badge" id="header-status-pill">OFFLINE READY</span>
       </header>
     </div>
 
     <div id="toast" class="glass-toast"></div>
 
-    <!-- Scroll-Inhalt -->
+    <!-- Scroll-Bereich -->
     <main class="main-scroll">
-      <!-- Tab 1: Turnier -->
       <section id="tab-tournament" class="tab-view active">
         <div id="tournament-container"></div>
       </section>
 
-      <!-- Tab 2: Rangliste -->
       <section id="tab-standings" class="tab-view">
         <div id="standings-container"></div>
       </section>
 
-      <!-- Tab 3: Spieler -->
       <section id="tab-players" class="tab-view">
         <div class="section-cap">Spieler hinzufügen</div>
         <div class="glass-card glass-pad">
@@ -950,7 +1052,6 @@
         <div class="section-hint">Antippen zum Umbenennen oder Entfernen.</div>
       </section>
 
-      <!-- Tab 4: Verlauf -->
       <section id="tab-history" class="tab-view">
         <div class="section-cap">Abgeschlossene Turniere</div>
         <div class="glass-card" id="history-list"></div>
@@ -963,29 +1064,45 @@
           </div>
           <input type="file" id="input-import-file" accept=".json,application/json" style="display:none;" />
         </div>
-        <div class="section-hint">Alle Daten werden automatisch lokal auf deinem iPhone gespeichert.</div>
+        <div class="section-hint">Alle Daten werden automatisch lokal gespeichert.</div>
       </section>
     </main>
 
-    <!-- Schwebende iOS 26 Floating Glass Tab Bar -->
-    <nav class="floating-tab-dock" aria-label="Navigation">
-      <button type="button" class="float-tab active" data-tab="tournament">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
-        <span>Turnier</span>
-      </button>
-      <button type="button" class="float-tab" data-tab="standings">
-        <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM5 6h2M17 6h2"/></svg>
-        <span>Rangliste</span>
-      </button>
-      <button type="button" class="float-tab" data-tab="players">
-        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span>Spieler</span>
-      </button>
-      <button type="button" class="float-tab" data-tab="history">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span>Verlauf</span>
-      </button>
-    </nav>
+    <!-- =================================================================
+         GLASSMORPHISM SLIDER DOCK (EXAKT WIE IM REEL-SCREENSHOT)
+         - Finger drüberziehen oder antippen -> Icon vergrößert sich & Tooltip schwebt darüber
+    ================================================================== -->
+    <div class="slider-dock-wrap" id="slider-dock-wrap">
+      <div class="dock-tooltip" id="dock-tooltip">Turnier</div>
+      <nav class="glass-slider-dock" id="glass-slider-dock" aria-label="Glassmorphism Slider Menü">
+        <button type="button" class="dock-item active" data-tab="tournament" data-label="Turnier" aria-label="Turnier">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6.5 6.5c3.5 3.5 3.5 7.5 0 11M17.5 6.5c-3.5 3.5-3.5 7.5 0 11"/></svg>
+          <span class="dock-dot"></span>
+        </button>
+
+        <button type="button" class="dock-item" data-tab="standings" data-label="Rangliste" aria-label="Rangliste">
+          <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM5 6h2M17 6h2"/></svg>
+          <span class="dock-dot"></span>
+        </button>
+
+        <button type="button" class="dock-item" data-tab="players" data-label="Spieler" aria-label="Spieler">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="dock-dot"></span>
+        </button>
+
+        <button type="button" class="dock-item" data-tab="history" data-label="Verlauf" aria-label="Verlauf">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="dock-dot"></span>
+        </button>
+
+        <div class="dock-divider" aria-hidden="true"></div>
+
+        <button type="button" class="dock-item dock-action-btn" id="btn-theme-dock" data-action="theme" data-label="Modus" aria-label="Hell/Dunkel Modus">
+          <span id="theme-dock-icon">☀️</span>
+          <span class="action-status-dot"></span>
+        </button>
+      </nav>
+    </div>
 
     <!-- Liquid Glass Bottom Sheet Modal -->
     <div id="modal-backdrop" class="sheet-backdrop">
@@ -1012,8 +1129,8 @@
             start_url: './',
             display: 'standalone',
             orientation: 'portrait',
-            background_color: '#050B16',
-            theme_color: '#050B16',
+            background_color: '#040B16',
+            theme_color: '#040B16',
             icons: [
               { src: iconUrl, sizes: '512x512', type: 'image/jpeg', purpose: 'any maskable' }
             ]
@@ -1029,13 +1146,134 @@
       }
 
       /* =========================================================
-         2. STATE & LOCALSTORAGE
+         2. INTERAKTIVES GLASSMORPHISM SLIDER DOCK (TOUCH & MOUSE)
+      ========================================================= */
+      function setupGlassSliderDock() {
+        const dock = document.getElementById('glass-slider-dock');
+        const tooltip = document.getElementById('dock-tooltip');
+        const items = Array.from(dock.querySelectorAll('.dock-item'));
+        let activeSlideItem = null;
+        let hideTooltipTimer = null;
+
+        function positionTooltipOver(item) {
+          const dockRect = dock.getBoundingClientRect();
+          const itemRect = item.getBoundingClientRect();
+          const centerX = (itemRect.left - dockRect.left) + (itemRect.width / 2);
+          tooltip.style.left = centerX + 'px';
+          tooltip.textContent = item.getAttribute('data-label') || '';
+          tooltip.classList.add('visible');
+        }
+
+        function highlightItem(targetItem) {
+          items.forEach((el, idx) => {
+            el.classList.remove('sliding', 'neighbor');
+            if (el === targetItem) {
+              el.classList.add('sliding');
+            }
+          });
+          const targetIdx = items.indexOf(targetItem);
+          if (targetIdx > 0) items[targetIdx - 1].classList.add('neighbor');
+          if (targetIdx < items.length - 1) items[targetIdx + 1].classList.add('neighbor');
+
+          activeSlideItem = targetItem;
+          positionTooltipOver(targetItem);
+        }
+
+        function clearSlideState(delayMs) {
+          clearTimeout(hideTooltipTimer);
+          hideTooltipTimer = setTimeout(() => {
+            items.forEach(el => el.classList.remove('sliding', 'neighbor'));
+            tooltip.classList.remove('visible');
+            activeSlideItem = null;
+          }, delayMs || 0);
+        }
+
+        function findItemAtX(clientX) {
+          let closest = null;
+          let minDist = Infinity;
+          items.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            const mid = rect.left + rect.width / 2;
+            const d = Math.abs(clientX - mid);
+            if (d < minDist && d < 56) {
+              minDist = d;
+              closest = el;
+            }
+          });
+          return closest;
+        }
+
+        function triggerItemAction(item) {
+          if (!item) return;
+          const tab = item.getAttribute('data-tab');
+          const action = item.getAttribute('data-action');
+          if (tab) {
+            switchTab(tab);
+          } else if (action === 'theme') {
+            toggleThemeMode();
+          }
+        }
+
+        // Touch-Slider auf dem iPhone (Finger gleitet über die Glas-Kapsel)
+        dock.addEventListener('touchstart', e => {
+          if (!e.touches.length) return;
+          clearTimeout(hideTooltipTimer);
+          const item = findItemAtX(e.touches[0].clientX);
+          if (item) highlightItem(item);
+        }, { passive: true });
+
+        dock.addEventListener('touchmove', e => {
+          if (!e.touches.length) return;
+          const item = findItemAtX(e.touches[0].clientX);
+          if (item && item !== activeSlideItem) {
+            highlightItem(item);
+            const tab = item.getAttribute('data-tab');
+            if (tab) switchTab(tab);
+          }
+        }, { passive: true });
+
+        dock.addEventListener('touchend', () => {
+          if (activeSlideItem) {
+            triggerItemAction(activeSlideItem);
+          }
+          clearSlideState(650);
+        });
+
+        // Desktop / Maus Hover & Klick (für die Vorschau)
+        items.forEach(item => {
+          item.addEventListener('mouseenter', () => {
+            clearTimeout(hideTooltipTimer);
+            highlightItem(item);
+          });
+          item.addEventListener('click', () => {
+            highlightItem(item);
+            triggerItemAction(item);
+            clearSlideState(850);
+          });
+        });
+
+        dock.addEventListener('mouseleave', () => {
+          clearSlideState(120);
+        });
+      }
+
+      /* =========================================================
+         3. STATE & LOCALSTORAGE
       ========================================================= */
       const STORAGE_KEY = 'padel_planer_state_v2';
 
       const defaultState = {
         theme: 'dark',
-        players: [],
+        players: [
+          { id: 'p_demo_1', name: 'Markus' },
+          { id: 'p_demo_2', name: 'Thomas' },
+          { id: 'p_demo_3', name: 'Alex' },
+          { id: 'p_demo_4', name: 'Julian' },
+          { id: 'p_demo_5', name: 'Edi' },
+          { id: 'p_demo_6', name: 'Sebastian' },
+          { id: 'p_demo_7', name: 'Rolf' },
+          { id: 'p_demo_8', name: 'Kai' }
+        ],
         activeTournament: null,
         history: [],
         draft: {
@@ -1047,7 +1285,7 @@
           customPoints: false,
           rounds: 5,
           roundsManuallySet: false,
-          selectedPlayerIds: [],
+          selectedPlayerIds: ['p_demo_1', 'p_demo_2', 'p_demo_3', 'p_demo_4', 'p_demo_5', 'p_demo_6', 'p_demo_7', 'p_demo_8'],
           fixedTeams: []
         }
       };
@@ -1106,7 +1344,7 @@
       }
 
       /* =========================================================
-         3. WEB AUDIO RUNDENTIMER
+         4. WEB AUDIO RUNDENTIMER
       ========================================================= */
       function playAlarmBeep() {
         try {
@@ -1182,7 +1420,7 @@
       }
 
       /* =========================================================
-         4. TURNIER-ALGORITHMEN (AMERICANO, MEXICANO, TEAM)
+         5. TURNIER-ALGORITHMEN
       ========================================================= */
       function suggestRounds(mode, playerCount, courts) {
         if (playerCount < 4) return 5;
@@ -1202,12 +1440,8 @@
         const sorted = activePlayers.slice().sort((a, b) => {
           const sa = statsMap[a.id];
           const sb = statsMap[b.id];
-          if (sa.restedLastRound !== sb.restedLastRound) {
-            return sa.restedLastRound ? 1 : -1;
-          }
-          if (sa.rests !== sb.rests) {
-            return sa.rests - sb.rests;
-          }
+          if (sa.restedLastRound !== sb.restedLastRound) return sa.restedLastRound ? 1 : -1;
+          if (sa.rests !== sb.rests) return sa.rests - sb.rests;
           return Math.random() - 0.5;
         });
         return sorted.slice(0, neededRestingCount);
@@ -1216,12 +1450,7 @@
       function buildInteractionStats(tournament, upToRoundIdx) {
         const stats = {};
         tournament.participants.forEach(p => {
-          stats[p.id] = {
-            rests: 0,
-            restedLastRound: false,
-            partners: {},
-            opponents: {}
-          };
+          stats[p.id] = { rests: 0, restedLastRound: false, partners: {}, opponents: {} };
         });
 
         for (let r = 0; r < upToRoundIdx; r++) {
@@ -1318,11 +1547,7 @@
           }
         }
 
-        return {
-          roundNumber: roundIndex + 1,
-          matches: bestMatches || [],
-          resting: restingIds
-        };
+        return { roundNumber: roundIndex + 1, matches: bestMatches || [], resting: restingIds };
       }
 
       function generateMexicanoRound(tournament, roundIndex) {
@@ -1352,26 +1577,17 @@
         const matches = [];
         for (let c = 0; c < usableCourts; c++) {
           const base = c * 4;
-          const p1 = playingPool[base].id;
-          const p2 = playingPool[base + 1].id;
-          const p3 = playingPool[base + 2].id;
-          const p4 = playingPool[base + 3].id;
-
           matches.push({
             id: uid(),
             court: c + 1,
-            teamA: [p1, p4],
-            teamB: [p2, p3],
+            teamA: [playingPool[base].id, playingPool[base + 3].id],
+            teamB: [playingPool[base + 1].id, playingPool[base + 2].id],
             scoreA: null,
             scoreB: null
           });
         }
 
-        return {
-          roundNumber: roundIndex + 1,
-          matches,
-          resting: restingIds
-        };
+        return { roundNumber: roundIndex + 1, matches, resting: restingIds };
       }
 
       function generateTeamAmericanoRound(tournament, roundIndex) {
@@ -1453,11 +1669,7 @@
           }
         }
 
-        return {
-          roundNumber: roundIndex + 1,
-          matches: bestMatches || [],
-          resting: restingPlayerIds
-        };
+        return { roundNumber: roundIndex + 1, matches: bestMatches || [], resting: restingPlayerIds };
       }
 
       function generateRound(tournament, roundIndex) {
@@ -1467,7 +1679,7 @@
       }
 
       /* =========================================================
-         5. RANGLISTE
+         6. RANGLISTE
       ========================================================= */
       function calculateStandings(tournament) {
         if (!tournament) return [];
@@ -1590,7 +1802,7 @@
       }
 
       /* =========================================================
-         6. TAB 1: TURNIER (AKTIV & SETUP)
+         7. TAB 1: TURNIER (AKTIV & SETUP)
       ========================================================= */
       function renderTournamentView() {
         const container = document.getElementById('tournament-container');
@@ -1700,7 +1912,7 @@
           `;
         } else if (isLastRound && allScored && t.rounds.length >= t.plannedRounds) {
           html += `
-            <div class="glass-card glass-pad" style="margin-top:12px; border-color:rgba(212,255,0,0.45);">
+            <div class="glass-card glass-pad" style="margin-top:12px; border-color:rgba(212,255,0,0.55);">
               <div style="font-weight:700; margin-bottom:10px;">Alle ${t.plannedRounds} Runden sind abgeschlossen.</div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                 <button type="button" class="btn-liquid-glass" id="btn-add-extra-round">+ Zusatzrunde</button>
@@ -1797,7 +2009,7 @@
       }
 
       /* =========================================================
-         7. SETUP FORMULAR
+         8. SETUP FORMULAR
       ========================================================= */
       function renderSetupForm(container) {
         const d = state.draft;
@@ -2057,7 +2269,7 @@
       }
 
       /* =========================================================
-         8. LIQUID GLASS BOTTOM SHEET MODALS
+         9. BOTTOM SHEET MODALS
       ========================================================= */
       function openModal(html) {
         document.getElementById('modal-content').innerHTML = html;
@@ -2337,7 +2549,7 @@
       }
 
       /* =========================================================
-         9. TAB 2: RANGLISTE
+         10. TAB 2: RANGLISTE
       ========================================================= */
       function renderStandingsView() {
         const container = document.getElementById('standings-container');
@@ -2402,7 +2614,7 @@
       }
 
       /* =========================================================
-         10. TAB 3: SPIELER
+         11. TAB 3: SPIELER
       ========================================================= */
       function renderPlayersView() {
         document.getElementById('players-count').textContent = state.players.length;
@@ -2481,7 +2693,7 @@
       };
 
       /* =========================================================
-         11. TAB 4: VERLAUF & SIEGERPODEST
+         12. TAB 4: VERLAUF & SIEGERPODEST
       ========================================================= */
       function renderHistoryView() {
         const container = document.getElementById('history-list');
@@ -2564,7 +2776,7 @@
       }
 
       /* =========================================================
-         12. TEILEN & BACKUP
+         13. TEILEN, BACKUP & THEME-TOGGLE
       ========================================================= */
       function shareTournamentText(tournament, rows) {
         const dStr = tournament.date.split('-').reverse().join('.');
@@ -2626,34 +2838,35 @@
       };
 
       function applyTheme() {
-        const btn = document.getElementById('btn-theme');
+        const icon = document.getElementById('theme-dock-icon');
+        const btn = document.getElementById('btn-theme-dock');
         if (state.theme === 'light') {
           document.body.classList.add('light-mode');
-          btn.textContent = '🌙';
+          if (icon) icon.textContent = '🌙';
+          if (btn) btn.setAttribute('data-label', 'Dunkelmodus');
         } else {
           document.body.classList.remove('light-mode');
-          btn.textContent = '☀️';
+          if (icon) icon.textContent = '☀️';
+          if (btn) btn.setAttribute('data-label', 'Hellmodus');
         }
       }
 
-      document.getElementById('btn-theme').onclick = () => {
+      function toggleThemeMode() {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        saveState(); applyTheme();
-      };
+        saveState();
+        applyTheme();
+        showToast(state.theme === 'light' ? 'Hellmodus aktiv' : 'Dunkelmodus aktiv');
+      }
 
       function switchTab(tabName) {
         document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.float-tab').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.dock-item[data-tab]').forEach(btn => btn.classList.remove('active'));
         const v = document.getElementById('tab-' + tabName);
-        const b = document.querySelector(`.float-tab[data-tab="${tabName}"]`);
+        const b = document.querySelector(`.dock-item[data-tab="${tabName}"]`);
         if (v) v.classList.add('active');
         if (b) b.classList.add('active');
         renderAll();
       }
-
-      document.querySelectorAll('.float-tab').forEach(btn => {
-        btn.onclick = () => switchTab(btn.getAttribute('data-tab'));
-      });
 
       function renderAll() {
         renderTournamentView();
@@ -2663,6 +2876,7 @@
       }
 
       setupPwaAssets();
+      setupGlassSliderDock();
       applyTheme();
       renderAll();
     })();
